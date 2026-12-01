@@ -3,13 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jadwal Shift">
 <title>Jadwal Shift</title>
@@ -25,7 +19,7 @@
 --bg:light-dark(#f5f6f8,#0d0f14);--card:light-dark(#ffffff,#161920);--ink:light-dark(#14161c,#f2f4f8);--mut:light-dark(#525c6e,#adb5c5);
 --zone:light-dark(#e9ecf1,#1f232d);--line:light-dark(#dce1e8,#2a303e);--acc:light-dark(#1f4fff,#86a2ff);--strip:var(--acc);
 --red:light-dark(#c81e14,#ff7b72);--cb:light-dark(#a61c63,#f58cbf);--ok:light-dark(#11803d,#5fd38d);
---M:#cfc0f3;--P:#fbe78f;--S:#fbb9a0;--L:light-dark(#e4e8ee,#262b38);--C:#b9bfcb;--tile:#16181f}
+--M:#a9b6f7;--P:#fbe78f;--S:#fcb27a;--L:light-dark(#e4e8ee,#262b38);--C:#b9bfcb;--tile:#16181f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -337,13 +331,14 @@ const HOL={
 const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
 const NAMA={M:"Malam",P:"Pagi",S:"Sore",L:"Libur",C:"Cuti"};
+const KY={P:"1",S:"2",M:"3",C:"C",L:""};
 const GR=["A","B","C","D"];
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const PLANTS={
  cilacap:{nama:"Cilacap",cla:true,sfx:"",ord:["M","P","S","L"],kode:null,def:{pat:"M M M L S S S L P P P L",start:"2026-11-12",off:[0,9,6,3],h:{M:"00.00–08.00",P:"08.00–16.00",S:"16.00–24.00"}}},
  lhoknga:{nama:"Lhoknga",ket:"Malam: masuk 23.00 di tanggal yang tertulis, pulang 08.00 besoknya.",sfx:"_lhk",ord:["P","S","M","L"],kode:{P:"M",S:"A",M:"N",L:"OFF"},def:{pat:"P P S S M M L L",start:"2026-04-06",off:[0,6,4,2],h:{M:"23.00–08.00",P:"08.00–16.00",S:"16.00–23.00"}}},
- narogong:{nama:"Narogong",sfx:"_nar",ord:["M","P","S","L"],kode:null,def:{pat:"P P P P P L L M M M M M L L S S S S S L",start:"2027-01-17",off:[0,15,10,5],h:{M:"",P:"",S:""}}},
+ narogong:{nama:"Narogong",sfx:"_nar",ord:["M","P","S","L"],kode:null,def:{pat:"P P P P P L L M M M M M L L S S S S S L",start:"2027-01-17",off:[0,15,10,5],h:{M:"00.00–08.00",P:"08.00–16.00",S:"16.00–24.00"}}},
  tuban:{nama:"Tuban",sfx:"_tbn",ord:["M","P","S","L"],kode:{M:"G",P:"D",S:"S",L:"OFF"},def:{pat:"P P P P P L L M M M M M L L S S S S S L",start:"2027-01-17",off:[0,15,10,5],h:{M:"00.00–08.00",P:"08.00–16.00",S:"16.00–24.00"}}}};
 let plant=load("shift_plant","cilacap");if(!PLANTS[plant])plant="cilacap";
 let DEF,ORD,cfg,ov,members,mov,medit=null;
@@ -406,7 +401,7 @@ function renderTable(){
   $("cal").className="cal tbl";$("cal").innerHTML=h+"</tbody></table>";
 }
 function renderLegend(){
-  $("legend").innerHTML=ORD.concat(["C"]).map(s=>`<span><i class="k-${s}"></i><b>${NAMA[s]}${PLANTS[plant].kode&&PLANTS[plant].kode[s]?" ("+PLANTS[plant].kode[s]+")":""}</b>${cfg.h[s]?" "+esc(cfg.h[s]):""}</span>`).join("")
+  $("legend").innerHTML=ORD.concat(["C"]).map(s=>`<span><i class="k-${s}"></i><b>${NAMA[s]}${KY[s]?" ("+KY[s]+")":""}</b>${cfg.h[s]?" "+esc(cfg.h[s]):""}</span>`).join("")
    +`<span><i style="background:#fff;border:2px solid var(--red)"></i>Tanggal merah</span><span><i style="background:#fff;border:2px solid var(--cb)"></i>Cuti bersama</span>`+(PLANTS[plant].ket?`<span style="flex-basis:100%">${PLANTS[plant].ket}</span>`:"");
 }
 function renderDetail(){
@@ -484,7 +479,7 @@ function rekapText(){const {st,en}=periodOf(sel);
 let yr=false;
 function renderYear(){
   $("mon").textContent=vy;
-  const kd=PLANTS[plant].kode,code=s=>s==="L"?"":s==="C"?"C":kd?kd[s]:s,tk=kOf(now),B3=m=>BULAN[m].slice(0,3);
+  const code=s=>KY[s],tk=kOf(now),B3=m=>BULAN[m].slice(0,3);
   let h=`<p class="ynote"><b>Periode 16 Desember ${vy-1} – 15 Desember ${vy}</b>. ${ORD.filter(s=>s!=="L").map(s=>code(s)+" = "+NAMA[s]).join(", ")}, kosong = Libur.${PLANTS[plant].cla?" Kotak bergaris hijau = hari ke-7 minggu yang dapat CLA.":""} Ketuk kotak untuk membuka tanggalnya.</p>`;
   for(let i=0;i<12;i++){
     const st=new Date(vy,i-1,16),en=new Date(vy,i,15),last=new Date(st.getFullYear(),st.getMonth()+1,0);let hol="";
@@ -545,7 +540,7 @@ function renderCmp(){
   if(!cmp||!valid(cmp.x)||!valid(cmp.y))cmp={x:plant+"|A",y:plant+"|B"};
   if(!$("cx").options.length){$("cx").innerHTML=cmpOpts();$("cy").innerHTML=cmpOpts()}
   $("cx").value=cmp.x;$("cy").value=cmp.y;
-  const [px,gx]=cmp.x.split("|"),[py,gy]=cmp.y.split("|"),n=new Date(vy,vm+1,0).getDate(),ab=s=>s==="L"?"":s;
+  const [px,gx]=cmp.x.split("|"),[py,gy]=cmp.y.split("|"),n=new Date(vy,vm+1,0).getDate(),ab=s=>KY[s];
   let both=[],h="";
   for(const [a,b] of [[1,15],[16,n]]){
     h+=`<div class="cmp"><span></span>`;
@@ -557,7 +552,7 @@ function renderCmp(){
     for(let d=a;d<a+16;d++){if(d>b){h+="<span></span>";continue}const k=key(vy,vm,d),o=isOff(shiftAt(px,k,gx))&&isOff(shiftAt(py,k,gy));if(o)both.push(d);h+=o?`<span class="both">✓</span>`:"<span></span>"}
     h+="</div>"}
   const nm=x=>{const [p,g]=x.split("|");return PLANTS[p].nama+" Grup "+g};
-  $("cmpOut").innerHTML=`<p class="cmpsum">${BULAN[vm]} ${vy}: libur bareng ${both.length} hari${both.length?" (tanggal "+both.join(", ")+")":""}</p><p class="note" style="margin:0 0 10px">1 = ${esc(nm(cmp.x))}, 2 = ${esc(nm(cmp.y))}. M = Malam, P = Pagi, S = Sore, C = Cuti, kosong = Libur.</p>${h}<p class="note">Bulan mengikuti kalender yang sedang dibuka. Bisa membandingkan grup dari pabrik berbeda.</p>`}
+  $("cmpOut").innerHTML=`<p class="cmpsum">${BULAN[vm]} ${vy}: libur bareng ${both.length} hari${both.length?" (tanggal "+both.join(", ")+")":""}</p><p class="note" style="margin:0 0 10px">1 = ${esc(nm(cmp.x))}, 2 = ${esc(nm(cmp.y))}. 1 = Pagi, 2 = Sore, 3 = Malam, C = Cuti, kosong = Libur.</p>${h}<p class="note">Bulan mengikuti kalender yang sedang dibuka. Bisa membandingkan grup dari pabrik berbeda.</p>`}
 const onCmp=()=>{cmp={x:$("cx").value,y:$("cy").value};store("shift_cmp",cmp);renderCmp()};
 $("cx").onchange=onCmp;$("cy").onchange=onCmp;
 function all(){
@@ -638,10 +633,6 @@ $("bakRestore").onclick=()=>{
 $("bak").addEventListener("toggle",bakInfo);
 renderSet();all();
 }
-</script>
-<script>
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
-  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
 </html>
