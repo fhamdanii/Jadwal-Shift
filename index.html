@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d0f14">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jadwal Shift">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <title>Jadwal Shift</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +25,7 @@
 --bg:light-dark(#f5f6f8,#0d0f14);--card:light-dark(#ffffff,#161920);--ink:light-dark(#14161c,#f2f4f8);--mut:light-dark(#525c6e,#adb5c5);
 --zone:light-dark(#e9ecf1,#1f232d);--line:light-dark(#dce1e8,#2a303e);--acc:light-dark(#1f4fff,#86a2ff);--strip:var(--acc);
 --red:light-dark(#c81e14,#ff7b72);--cb:light-dark(#a61c63,#f58cbf);--ok:light-dark(#11803d,#5fd38d);
---M:#a9b6f7;--P:#fbe78f;--S:#fcb27a;--L:light-dark(#e4e8ee,#262b38);--C:#b9bfcb;--tile:#16181f}
+--M:#cfc0f3;--P:#fbe78f;--S:#fbb9a0;--L:light-dark(#e4e8ee,#262b38);--C:#b9bfcb;--tile:#16181f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -64,6 +67,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .s-L .word{font-weight:600;opacity:.82}
 .hl{font-size:12.5px;line-height:1.25;font-weight:600;background:rgba(255,255,255,.9);color:#b81d13;border-radius:8px;padding:2px 5px;margin:0 2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hl.cb{color:#9c1c5d}
+.hj{position:absolute;top:6px;right:7px;font-size:12px;font-weight:700;line-height:1;opacity:.7}
+.hj.h1{opacity:1;font-weight:900}
+.ps{font-size:10.5px;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.2px;opacity:.72;margin-top:-1px}
+.mon small{display:block;font-size:14.5px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:3px}
+.sem td.dt .jw{display:block;font-size:13px;color:var(--mut)}
 .cla{align-self:center;font-size:12px;font-weight:800;background:#11803d;color:#fff;border-radius:999px;padding:0 7px;line-height:1.55}
 .k-M{background:var(--M)}.k-P{background:var(--P)}.k-S{background:var(--S)}.k-C{background:var(--C)}
 .k-L{background:var(--L);color:var(--ink)!important}
@@ -188,7 +196,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
 @media(max-width:600px){
  .cal{gap:4px}.day{min-height:82px;padding:6px 2px 5px;border-radius:13px}
  .num{font-size:17px;padding:3px 6px}.word{font-size:14px;letter-spacing:-.2px}
- .hl{display:none}.dow{font-size:14px}
+ .hl{display:none}.dow{font-size:14px}.hj{top:4px;right:4px;font-size:9.5px}.ps{font-size:8.5px;letter-spacing:-.2px}
  .cols{grid-template-columns:minmax(0,1fr)}.groups{flex-basis:100%}.g{font-size:15px}
  .cla{font-size:11px;padding:0 5px}.sem{font-size:15px}.sem td{padding:10px 1px}
  .panel{padding:18px 14px;border-radius:20px}
@@ -214,6 +222,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
     <div class="groups" id="groups" role="group" aria-label="Pilih grup"></div>
     <button class="btn" id="today">Hari ini</button>
     <button class="btn" id="yrBtn" aria-pressed="false">Setahun</button>
+    <button class="btn" id="jwBtn" aria-pressed="false" aria-label="Tampilkan pasaran Jawa dan tanggal Hijriah">Jawa</button>
   </div>
   <div class="cal" id="cal"></div>
   <div class="legend" id="legend"></div>
@@ -363,6 +372,30 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=(y,m,d)=>y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
 const parse=k=>{const [y,m,d]=k.split("-").map(Number);return {y,m:m-1,d}};
+/* Pasaran Jawa & Hijriah. Hijriah: hitungan tabular, dikoreksi dengan tanggal merah SKB (Isra Mikraj, Idulfitri, Iduladha, Tahun Baru Islam, Maulid). */
+let jw=load("shift_jw",true);
+const PAS=["Legi","Pahing","Pon","Wage","Kliwon"],PAS3=["Leg","Pah","Pon","Wag","Kli"];
+const HBL=["Muharam","Safar","Rabiulawal","Rabiulakhir","Jumadilawal","Jumadilakhir","Rajab","Syakban","Ramadan","Syawal","Zulkaidah","Zulhijah"];
+const dI=(y,m,d)=>Math.round(Date.UTC(y,m,d)/864e5);
+const pasOf=(y,m,d)=>{const n=dI(y,m,d)-dI(1945,7,17);return ((n%5)+5)%5};
+const HEP=1948439.5,hJD=(y,m,d)=>d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+HEP-1;
+function civ(x){const jd=x+2440587.5,y=Math.floor((30*(jd-HEP)+10646)/10631),m=Math.min(12,Math.ceil((jd-(29+hJD(y,1,1)))/29.5)+1);return {y,m,d:Math.round(jd-hJD(y,m,1)+1)}}
+const HMS=(()=>{const R=[[/^Isra Mikraj/,7,27],[/^Idulfitri \d+ H$/,10,1],[/^Iduladha/,12,10],[/^Tahun Baru Islam/,1,1],[/^Maulid/,3,12]];
+  const M=[];for(let y=1440;y<=1470;y++)for(let m=1;m<=12;m++)M.push({y,m,st:Math.round(hJD(y,m,1)-2440587.5),fx:false});
+  const C=M.map(o=>o.st),fix=[];
+  for(const k of Object.keys(HOL)){const r=R.find(r=>r[0].test(HOL[k][0]));if(!r)continue;const a=parse(k),x=dI(a.y,a.m,a.d);
+    for(const s of [0,-1,1,-2,2]){const c=civ(x+s);if(c.m===r[1]&&c.d===r[2]){const i=M.findIndex(o=>o.y===c.y&&o.m===c.m);if(i>=0){M[i].st=x-(r[2]-1);M[i].fx=true;fix.push(i)}break}}}
+  fix.sort((a,b)=>a-b);if(!fix.length)return M;
+  const f0=fix[0],fl=fix[fix.length-1];
+  for(let i=0;i<f0;i++)M[i].st=C[i]+(M[f0].st-C[f0]);
+  for(let i=fl+1;i<M.length;i++)M[i].st=C[i]+(M[fl].st-C[fl]);
+  for(let q=0;q<fix.length-1;q++){const a=fix[q],b=fix[q+1];if(b-a<2)continue;const L=[];for(let j=a;j<b;j++)L.push(C[j+1]-C[j]);
+    let dl=(M[b].st-M[a].st)-L.reduce((x,y)=>x+y,0);
+    for(let j=L.length-1;j>=0&&dl;j--){if(dl>0&&L[j]===29){L[j]=30;dl--}else if(dl<0&&L[j]===30){L[j]=29;dl++}}
+    for(let j=a;j<b-1;j++)M[j+1].st=M[j].st+L[j-a]}
+  return M})();
+function hij(y,m,d){const x=dI(y,m,d);let lo=0,hi=HMS.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(HMS[md].st<=x)lo=md;else hi=md-1}
+  const o=HMS[lo];return {y:o.y,m:o.m,d:x-o.st+1,pasti:o.fx}}
 let sel=key(vy,vm,now.getDate());
 const YEARS=[...new Set(Object.keys(HOL).map(k=>+k.slice(0,4)))].filter(y=>Object.keys(HOL).filter(k=>k.startsWith(y+"-")).length>=5).sort();
 const hasData=y=>YEARS.includes(y);
@@ -374,11 +407,15 @@ function base(k,g){const p=pat();if(!p.length)return "L";const a=parse(k),s=pars
 const shift=(k,g)=>ov[g+"|"+k]||base(k,g);
 const curG=()=>grp==="Semua"?"A":grp;
 
+function jwTag(dt){const h=hij(dt.getFullYear(),dt.getMonth(),dt.getDate());return `<span class="hj${h.d===1?" h1":""}">${h.d}</span><span class="ps">${PAS[pasOf(dt.getFullYear(),dt.getMonth(),dt.getDate())]}</span>`}
+function monTitle(){if(!jw){$("mon").textContent=BULAN[vm]+" "+vy;return}
+  const a=hij(vy,vm,1),b=hij(vy,vm,new Date(vy,vm+1,0).getDate());
+  $("mon").innerHTML=`${BULAN[vm]} ${vy}<small>${HBL[a.m-1]}${a.y!==b.y?" "+a.y:""}${a.m!==b.m?" – "+HBL[b.m-1]:""} ${b.y} H</small>`}
 function renderGroups(){
   $("groups").innerHTML=GR.concat(["Semua"]).map(g=>`<button class="g" data-g="${g}" aria-pressed="${g===grp}">${g==="Semua"?"Semua":"Grup "+g}</button>`).join("");
 }
 function renderCal(){
-  $("mon").textContent=BULAN[vm]+" "+vy;
+  monTitle();
   const lead=(new Date(vy,vm,1).getDay()+6)%7,tk=key(now.getFullYear(),now.getMonth(),now.getDate());
   let h=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(d=>`<div class="dow">${d}</div>`).join("");
   for(let i=0;i<42;i++){
@@ -387,29 +424,30 @@ function renderCal(){
     const k=key(dt.getFullYear(),dt.getMonth(),dt.getDate()),ho=HOL[k];
     const red=!!(ho&&ho[1]==="L"),cbd=!red&&ho&&ho[1]==="C";
     const s=shift(k,grp),cls=" s-"+s+(ov[grp+"|"+k]?" ov":""),cl=claSun(k,grp)?`<span class="cla">CLA</span>`:"";
-    h+=`<button class="day${cls}${dt.getMonth()!==vm?" out":""}${k===tk?" today":""}${k===sel?" sel":""}${red?" red":""}${cbd?" cbd":""}" data-k="${k}" aria-label="${dt.getDate()} ${BULAN[dt.getMonth()]}, ${NAMA[s]}${ho?", "+esc(ho[0]):""}"><span class="num">${dt.getDate()}</span><span class="word">${NAMA[s]}</span>${cl}${ho?`<span class="hl${ho[1]==="C"?" cb":""}">${esc(ho[0])}</span>`:""}</button>`;
+    h+=`<button class="day${cls}${dt.getMonth()!==vm?" out":""}${k===tk?" today":""}${k===sel?" sel":""}${red?" red":""}${cbd?" cbd":""}" data-k="${k}" aria-label="${dt.getDate()} ${BULAN[dt.getMonth()]}, ${NAMA[s]}${ho?", "+esc(ho[0]):""}"><span class="num">${dt.getDate()}</span>${jw?jwTag(dt):""}<span class="word">${NAMA[s]}</span>${cl}${ho?`<span class="hl${ho[1]==="C"?" cb":""}">${esc(ho[0])}</span>`:""}</button>`;
   }
   $("cal").className="cal";$("cal").innerHTML=h;
 }
 function renderTable(){
-  $("mon").textContent=BULAN[vm]+" "+vy;
+  monTitle();
   const n=new Date(vy,vm+1,0).getDate(),tk=key(now.getFullYear(),now.getMonth(),now.getDate());
   let h=`<table class="sem"><thead><tr><th>Tgl</th>${GR.map(g=>`<th>${g}</th>`).join("")}</tr></thead><tbody>`;
   for(let d=1;d<=n;d++){
     const dt=new Date(vy,vm,d),k=key(vy,vm,d),ho=HOL[k];
     const red=!!(ho&&ho[1]==="L"),cbd=!red&&ho&&ho[1]==="C";
-    h+=`<tr data-k="${k}" class="${red?"red ":""}${cbd?"cbd ":""}${k===tk?"today ":""}${k===sel?"sel":""}"><td class="dt"><b>${d}</b><span>${HARI[dt.getDay()].slice(0,3)}</span></td>${GR.map(g=>{const s=shift(k,g);return `<td class="k-${s}">${NAMA[s]}${claSun(k,g)?'<br><span class="cla">CLA</span>':""}</td>`}).join("")}</tr>`;
+    h+=`<tr data-k="${k}" class="${red?"red ":""}${cbd?"cbd ":""}${k===tk?"today ":""}${k===sel?"sel":""}"><td class="dt"><b>${d}</b><span>${HARI[dt.getDay()].slice(0,3)}</span>${jw?`<span class="jw">${PAS[pasOf(vy,vm,d)]} · ${hij(vy,vm,d).d}</span>`:""}</td>${GR.map(g=>{const s=shift(k,g);return `<td class="k-${s}">${NAMA[s]}${claSun(k,g)?'<br><span class="cla">CLA</span>':""}</td>`}).join("")}</tr>`;
     if(ho)h+=`<tr data-k="${k}"><td class="hn${ho[1]==="C"?" cb":""}" colspan="5">${esc(ho[0])}</td></tr>`;
   }
   $("cal").className="cal tbl";$("cal").innerHTML=h+"</tbody></table>";
 }
 function renderLegend(){
   $("legend").innerHTML=ORD.concat(["C"]).map(s=>`<span><i class="k-${s}"></i><b>${NAMA[s]}${KY[s]?" ("+KY[s]+")":""}</b>${cfg.h[s]?" "+esc(cfg.h[s]):""}</span>`).join("")
-   +`<span><i style="background:#fff;border:2px solid var(--red)"></i>Tanggal merah</span><span><i style="background:#fff;border:2px solid var(--cb)"></i>Cuti bersama</span>`+(PLANTS[plant].ket?`<span style="flex-basis:100%">${PLANTS[plant].ket}</span>`:"");
+   +`<span><i style="background:#fff;border:2px solid var(--red)"></i>Tanggal merah</span><span><i style="background:#fff;border:2px solid var(--cb)"></i>Cuti bersama</span>`+(PLANTS[plant].ket?`<span style="flex-basis:100%">${PLANTS[plant].ket}</span>`:"")+(jw&&!yr?`<span style="flex-basis:100%">Huruf kecil di bawah tanggal: pasaran Jawa. Angka kecil di pojok kanan atas: tanggal Hijriah. Hijriah mengikuti tanggal merah SKB, bulan lain perkiraan.</span>`:"");
 }
 function renderDetail(){
   const a=parse(sel),dt=new Date(a.y,a.m,a.d),ho=HOL[sel],g=curG(),s=shift(sel,g),hasOv=!!ov[g+"|"+sel];
-  let h=`<h2>${HARI[dt.getDay()]}, ${a.d} ${BULAN[a.m]} ${a.y}</h2>`;
+  let h=`<h2>${HARI[dt.getDay()]}${jw?" "+PAS[pasOf(a.y,a.m,a.d)]:""}, ${a.d} ${BULAN[a.m]} ${a.y}</h2>`;
+  if(jw){const q=hij(a.y,a.m,a.d);h+=`<p class="note" style="margin:-4px 0 10px">${q.d} ${HBL[q.m-1]} ${q.y} H${q.pasti?"":" (perkiraan, bisa selisih 1 hari)"}</p>`}
   if(ho)h+=`<p class="big" style="color:var(${ho[1]==="C"?"--cb":"--red"})">${esc(ho[0])}</p>`;
   else if(!hasData(a.y))h+=`<p class="note" style="margin:0 0 10px">Tanggal merah ${a.y} belum tersedia. Akan terisi otomatis setelah SKB terbit.</p>`;
   if(grp!=="Semua")h+=`<p class="big">Grup ${g}: <span class="tag k-${s}">${NAMA[s]}</span> ${s!=="L"&&s!=="C"?esc(cfg.h[s]||""):""}</p>`;
@@ -515,7 +553,7 @@ const H2=["Mg","Sn","Sl","Rb","Km","Jm","Sb"];
 function tcard(lbl,dt,g){const k=kOf(dt),s=shift(k,g),ho=HOL[k],h=cfg.h[s]||"";
   let note="";if(s==="M"&&h.startsWith("00.00"))note=lbl==="Besok"?"Berangkat malam ini, masuk 00.00":"Masuk 00.00 dini hari tadi";
   else if(s==="M"&&h.startsWith("23.00"))note="Masuk 23.00, pulang 08.00 besoknya";
-  return `<div class="tc k-${s}"><small>${lbl} · ${HARI[dt.getDay()].slice(0,3)} ${dt.getDate()} ${BULAN[dt.getMonth()].slice(0,3)}</small><b>${NAMA[s]}</b>${isOff(s)?"":`<span>${esc(h)}</span>`}${ho?`<span class="hd${ho[1]==="C"?" cb":""}">${esc(ho[0])}</span>`:""}${note?`<em>${note}</em>`:""}</div>`}
+  return `<div class="tc k-${s}"><small>${lbl} · ${HARI[dt.getDay()].slice(0,3)}${jw?" "+PAS[pasOf(dt.getFullYear(),dt.getMonth(),dt.getDate())]:""} ${dt.getDate()} ${BULAN[dt.getMonth()].slice(0,3)}</small><b>${NAMA[s]}</b>${isOff(s)?"":`<span>${esc(h)}</span>`}${ho?`<span class="hd${ho[1]==="C"?" cb":""}">${esc(ho[0])}</span>`:""}${note?`<em>${note}</em>`:""}</div>`}
 function renderToday(){const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=addD(t,1);
   if(grp!=="Semua"){$("todayc").innerHTML=tcard("Hari ini",t,grp)+tcard("Besok",b,grp);return}
   const row=(dt,lbl)=>{const ho=HOL[kOf(dt)];return `<div class="trow"><p><b>${lbl}</b> · ${fmt(dt)}${ho?` · <span style="color:var(${ho[1]==="C"?"--cb":"--red"});font-weight:700">${esc(ho[0])}</span>`:""}</p><div class="tg">${GR.map(g=>{const s=shift(kOf(dt),g);return `<span class="k-${s}"><small>Grup ${g}</small>${NAMA[s]}</span>`}).join("")}</div></div>`};
@@ -562,7 +600,7 @@ function all(){
   const noCla=!PLANTS[plant].cla;
   $("claBox").hidden=noCla||yr;$("rekap").hidden=noCla||yr;$("detail").hidden=yr;
   document.querySelector(".cols").hidden=yr;$("groups").hidden=yr;
-  $("yrBtn").setAttribute("aria-pressed",yr);$("lpBox").hidden=yr;$("cmpBox").hidden=yr;
+  $("yrBtn").setAttribute("aria-pressed",yr);$("jwBtn").setAttribute("aria-pressed",jw);$("jwBtn").hidden=yr;$("lpBox").hidden=yr;$("cmpBox").hidden=yr;
   $("prev").setAttribute("aria-label",yr?"Tahun sebelumnya":"Bulan sebelumnya");
   $("next").setAttribute("aria-label",yr?"Tahun berikutnya":"Bulan berikutnya");
   renderGroups();renderToday();renderLP();renderCmp();
@@ -579,6 +617,7 @@ const syncSel=()=>{sel=(vy===now.getFullYear()&&vm===now.getMonth())?key(vy,vm,n
 $("prev").onclick=()=>{if(yr){vy--;vm=vy===now.getFullYear()?now.getMonth():0}else{vm--;if(vm<0){vm=11;vy--}}syncSel();all()};
 $("next").onclick=()=>{if(yr){vy++;vm=vy===now.getFullYear()?now.getMonth():0}else{vm++;if(vm>11){vm=0;vy++}}syncSel();all()};
 $("yrBtn").onclick=()=>{const a=parse(sel);if(!yr)vy=a.y+(a.m===11&&a.d>=16?1:0);else{vy=a.y;vm=a.m}yr=!yr;all()};
+$("jwBtn").onclick=()=>{jw=!jw;store("shift_jw",jw);all()};
 $("today").onclick=()=>{yr=false;vy=now.getFullYear();vm=now.getMonth();sel=key(vy,vm,now.getDate());all()};
 $("groups").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;grp=b.dataset.g;store("shift_grp",grp);all()};
 $("cal").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;yr=false;sel=b.dataset.k;const a=parse(sel);
@@ -638,7 +677,8 @@ renderSet();all();
 }
 </script>
 <script>
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
 </html>

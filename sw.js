@@ -1,7 +1,7 @@
 // Jadwal Shift: simpan halaman supaya tetap bisa dibuka tanpa internet.
 // Halaman diambil dari internet dulu (supaya tanggal merah terbaru masuk),
 // kalau offline pakai salinan terakhir.
-const CACHE = "jadwal-shift-v5";
+const CACHE = "jadwal-shift-v8";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
