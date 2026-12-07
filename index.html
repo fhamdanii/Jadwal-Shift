@@ -72,6 +72,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .ps{font-size:10.5px;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.2px;opacity:.72;margin-top:-1px}
 .mon small{display:block;font-size:14.5px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:3px}
 .sem td.dt .jw{display:block;font-size:13px;color:var(--mut)}
+.nt{position:absolute;left:5px;bottom:4px;width:8px;height:8px;border-radius:2px;background:var(--tile);opacity:.75;transform:rotate(45deg)}
+.s-L .nt{background:var(--ink)}
+#pNote{min-height:88px}
 .cla{align-self:center;font-size:12px;font-weight:800;background:#11803d;color:#fff;border-radius:999px;padding:0 7px;line-height:1.55}
 .k-M{background:var(--M)}.k-P{background:var(--P)}.k-S{background:var(--S)}.k-C{background:var(--C)}
 .k-L{background:var(--L);color:var(--ink)!important}
@@ -318,6 +321,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
       <li>Warna kotak menunjukkan shift (Malam, Pagi, Sore, Libur, Cuti). Arti tiap warna ada di keterangan tepat di bawah kalender.</li>
       <li>Angka tanggal dalam lingkaran putih bertulisan merah = tanggal merah. Bertulisan pink = cuti bersama.</li>
       <li>Titik biru di pojok kiri atas = jadwal hari itu sudah diubah (cuti atau tukar shift).</li>
+      <li>Tanda wajik kecil di pojok kiri bawah = ada catatan pribadi di tanggal itu. Ketuk tanggalnya, catatannya ada di bagian paling bawah kotak tanggal.</li>
       <li>Label hijau <b>CLA</b> = hari ke-7 dari minggu yang dapat CLA.</li>
       <li>Tombol <b>Jawa</b> menampilkan pasaran (di bawah tanggal) dan tanggal Hijriah (angka kecil di pojok kanan atas). Ketuk lagi untuk menyembunyikan.</li>
       <li>Kartu paling atas menunjukkan shift hari ini dan besok.</li>
@@ -517,7 +521,7 @@ function renderCal(){
     const k=key(dt.getFullYear(),dt.getMonth(),dt.getDate()),ho=HOL[k];
     const red=!!(ho&&ho[1]==="L"),cbd=!red&&ho&&ho[1]==="C";
     const s=shift(k,grp),cls=" s-"+s+(ov[grp+"|"+k]?" ov":""),cl=claSun(k,grp)?`<span class="cla">CLA</span>`:"";
-    h+=`<button class="day${cls}${dt.getMonth()!==vm?" out":""}${k===tk?" today":""}${k===sel?" sel":""}${red?" red":""}${cbd?" cbd":""}" data-k="${k}" aria-label="${dt.getDate()} ${BULAN[dt.getMonth()]}, ${NAMA[s]}${ho?", "+esc(ho[0]):""}"><span class="num">${dt.getDate()}</span>${jw?jwTag(dt):""}<span class="word">${NAMA[s]}</span>${cl}${ho?`<span class="hl${ho[1]==="C"?" cb":""}">${esc(ho[0])}</span>`:""}</button>`;
+    h+=`<button class="day${cls}${dt.getMonth()!==vm?" out":""}${k===tk?" today":""}${k===sel?" sel":""}${red?" red":""}${cbd?" cbd":""}" data-k="${k}" aria-label="${dt.getDate()} ${BULAN[dt.getMonth()]}, ${NAMA[s]}${ho?", "+esc(ho[0]):""}${notes[k]?", ada catatan":""}"><span class="num">${dt.getDate()}</span>${jw?jwTag(dt):""}<span class="word">${NAMA[s]}</span>${cl}${notes[k]?'<span class="nt" title="Ada catatan"></span>':""}${ho?`<span class="hl${ho[1]==="C"?" cb":""}">${esc(ho[0])}</span>`:""}</button>`;
   }
   $("cal").className="cal";$("cal").innerHTML=h;
 }
@@ -528,7 +532,7 @@ function renderTable(){
   for(let d=1;d<=n;d++){
     const dt=new Date(vy,vm,d),k=key(vy,vm,d),ho=HOL[k];
     const red=!!(ho&&ho[1]==="L"),cbd=!red&&ho&&ho[1]==="C";
-    h+=`<tr data-k="${k}" class="${red?"red ":""}${cbd?"cbd ":""}${k===tk?"today ":""}${k===sel?"sel":""}"><td class="dt"><b>${d}</b><span>${HARI[dt.getDay()].slice(0,3)}</span>${jw?`<span class="jw">${PAS[pasOf(vy,vm,d)]} · ${hij(vy,vm,d).d}</span>`:""}</td>${GR.map(g=>{const s=shift(k,g);return `<td class="k-${s}">${NAMA[s]}${claSun(k,g)?'<br><span class="cla">CLA</span>':""}</td>`}).join("")}</tr>`;
+    h+=`<tr data-k="${k}" class="${red?"red ":""}${cbd?"cbd ":""}${k===tk?"today ":""}${k===sel?"sel":""}"><td class="dt"><b>${d}</b><span>${HARI[dt.getDay()].slice(0,3)}${notes[k]?" ◆":""}</span>${jw?`<span class="jw">${PAS[pasOf(vy,vm,d)]} · ${hij(vy,vm,d).d}</span>`:""}</td>${GR.map(g=>{const s=shift(k,g);return `<td class="k-${s}">${NAMA[s]}${claSun(k,g)?'<br><span class="cla">CLA</span>':""}</td>`}).join("")}</tr>`;
     if(ho)h+=`<tr data-k="${k}"><td class="hn${ho[1]==="C"?" cb":""}" colspan="5">${esc(ho[0])}</td></tr>`;
   }
   $("cal").className="cal tbl";$("cal").innerHTML=h+"</tbody></table>";
@@ -550,6 +554,7 @@ function renderDetail(){
    <button class="ovbtn plain" data-ov="" data-g="${g}" aria-pressed="${!hasOv}">Sesuai pola</button></div>`;
   if(hasOv)h+=`<label for="ovNote">Keterangan ${ov[g+"|"+sel]==="C"?"cuti":"tukar shift"}</label><input id="ovNote" maxlength="80" autocomplete="off" placeholder="${ov[g+"|"+sel]==="C"?"Contoh: cuti tahunan, acara keluarga":"Contoh: tukar dengan Budi"}" value="${esc(ovn[g+"|"+sel]||"")}">`;
   if(grp!=="Semua")h+=`<label>Lembur Grup ${g} di tanggal ini</label>`+lbEditor("g:"+g,sel,s,base(sel,g));
+  h+=`<label for="pNote">Catatan pribadi tanggal ini</label><textarea id="pNote" maxlength="500" placeholder="Tulis catatan untuk tanggal ini. Hanya tersimpan di HP ini.">${esc(notes[sel]||"")}</textarea>`;
   $("detail").innerHTML=h;
 }
 function renderSummary(){
@@ -652,7 +657,7 @@ function renderLB(){
    <p class="note">Hitungan mengikuti PP 35/2021. Hari kerja: jam pertama ×1,5, jam berikutnya ×2. Hari libur dan tanggal merah (${LBS.sk==6?"7 jam pertama ×2, jam ke-8 ×3, jam ke-9 dan 10 ×4":"8 jam pertama ×2, jam ke-9 ×3, jam ke-10 dan 11 ×4"}). Upah per jam = upah sebulan ÷ 173. Ini perkiraan, angka resmi tetap dari payroll. CLA tidak ikut dirupiahkan.</p>
   </details>`;
   const open=$("lbSet")&&$("lbSet").open;$("lbBox").innerHTML=h;if(open)$("lbSet").open=true}
-let CQ=+load("shift_cutiq",0)||0;
+let CQ=+load("shift_cutiq",0)||0,notes=load("shift_notes",{});
 const cutiY=(pre,o,y)=>Object.keys(o).filter(k=>k.startsWith(pre+"|"+y+"-")&&o[k]==="C").length;
 function renderCT(){
   if(grp==="Semua"){$("ctBox").hidden=true;return}
@@ -833,7 +838,7 @@ $("rn").onclick=()=>{const {st}=periodOf(sel),d=new Date(st.getFullYear(),st.get
 $("mem").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const i=+b.dataset.m;medit=medit===i?null:i;mlast=null;renderRekap()};
 $("medit").addEventListener("input",e=>{if(e.target.id!=="mNote"||medit===null||!mlast)return;const m=members[medit],x=lb["m:"+m.n+"|"+mlast];if(!x)return;
   const v=e.target.value.trim();if(v)x.n=v;else delete x.n;store(sk("shift_lb"),lb)});
-$("medit").addEventListener("change",e=>{if(e.target.id==="mNote")renderRekap()});
+
 $("medit").onclick=e=>{const mm=e.target.closest("[data-mm]");if(mm){mmode=mm.dataset.mm;mlast=null;renderRekap();return}
   const mj=e.target.closest("[data-mj]");if(mj&&medit!==null&&mlast){const x=lb["m:"+members[medit].n+"|"+mlast];if(x){x.j=Math.min(16,Math.max(.5,x.j+(+mj.dataset.mj)*.5));store(sk("shift_lb"),lb);renderRekap()}return}
   const b=e.target.closest("[data-mk]");if(!b||medit===null)return;const m=members[medit],k=b.dataset.mk,kk=m.n+"|"+k;
@@ -861,6 +866,10 @@ $("save").onclick=()=>{
   cfg={pat:$("pat").value.trim(),start:$("start").value||DEF.start,off:GR.map(g=>parseInt($("o"+g).value,10)||0),h:{M:$("hM").value,P:$("hP").value,S:$("hS").value}};
   store(sk("shift_cfg3"),cfg);$("setMsg").textContent="Tersimpan.";all()};
 $("reset").onclick=()=>{cfg=JSON.parse(JSON.stringify(DEF));store(sk("shift_cfg3"),cfg);renderSet();$("setMsg").textContent="Kembali ke default.";all()};
+$("detail").addEventListener("input",e=>{if(e.target.id!=="pNote")return;const v=e.target.value.trim();if(v)notes[sel]=e.target.value;else delete notes[sel];store("shift_notes",notes);
+  /* tanda di kalender diperbarui di tempat, tanpa menggambar ulang, supaya ketukan berikutnya tidak hilang */
+  const c=document.querySelector('#cal .day[data-k="'+sel+'"]');if(!c)return;const m=c.querySelector(".nt");
+  if(v&&!m){const x=document.createElement("span");x.className="nt";c.appendChild(x)}else if(!v&&m)m.remove()});
 $("ctBox").addEventListener("change",e=>{if(e.target.id!=="cutiQ")return;CQ=Math.max(0,parseInt(e.target.value,10)||0);store("shift_cutiq",CQ);renderCT()});
 $("clrOv").onclick=()=>{ov={};ovn={};store(sk("shift_ovn"),ovn);store(sk("shift_ov"),ov);$("setMsg").textContent="Catatan cuti/tukar shift dihapus.";all()};
 document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key==="ArrowLeft")$("prev").click();if(e.key==="ArrowRight")$("next").click()});
@@ -888,12 +897,12 @@ $("bakRestore").onclick=()=>{
 function bakApply(o){
   for(const k of bakKeys())try{localStorage.removeItem(k)}catch(e){}
   for(const [k,v] of Object.entries(o))if(k.startsWith("shift_"))store(k,v);
-  plant=load("shift_plant","cilacap");if(!PLANTS[plant])plant="cilacap";grp=load("shift_grp","A");cmp=load("shift_cmp",null);LBS=Object.assign({upah:0,sk:5,red:true},load("shift_lbset",{}));jw=load("shift_jw",true);CQ=+load("shift_cutiq",0)||0;
+  plant=load("shift_plant","cilacap");if(!PLANTS[plant])plant="cilacap";grp=load("shift_grp","A");cmp=load("shift_cmp",null);LBS=Object.assign({upah:0,sk:5,red:true},load("shift_lbset",{}));jw=load("shift_jw",true);CQ=+load("shift_cutiq",0)||0;notes=load("shift_notes",{});
   loadPlant();renderSet();$("memTxt").value=members.map(m=>m.n+", "+m.g).join("\n");setSub();bakInfo();all()}
 /* ---------- cadangan Excel (.xlsx) tanpa library ---------- */
 const X_NM={jam:"Tambah jam",dbl:"Double shift",lib:"Masuk lembur"};
 const xe=v=>String(v).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"");
-function xSheets(){const A=[["Pabrik","Nama","Grup"]],J=[["Pabrik","Grup","Tanggal","Jadwal","Keterangan"]],JA=[["Pabrik","Nama","Tanggal","Jadwal","Keterangan"]],L=[["Pabrik","Untuk","Nama atau grup","Tanggal","Jenis","Jam","Keterangan"]],P=[["Kunci","Nilai"]];
+function xSheets(){const A=[["Pabrik","Nama","Grup"]],J=[["Pabrik","Grup","Tanggal","Jadwal","Keterangan"]],JA=[["Pabrik","Nama","Tanggal","Jadwal","Keterangan"]],L=[["Pabrik","Untuk","Nama atau grup","Tanggal","Jenis","Jam","Keterangan"]],P=[["Kunci","Nilai"]],C=[["Tanggal","Catatan"]];Object.keys(notes).sort().forEach(k=>C.push([k,notes[k]]));
   const sp=k=>{const i=k.lastIndexOf("|");return [k.slice(0,i),k.slice(i+1)]};
   for(const pk of Object.keys(PLANTS)){const N=PLANTS[pk].nama,sf=PLANTS[pk].sfx;
     load("shift_members"+sf,[]).forEach(m=>A.push([N,m.n,m.g]));
@@ -902,7 +911,7 @@ function xSheets(){const A=[["Pabrik","Nama","Grup"]],J=[["Pabrik","Grup","Tangg
     const l=load("shift_lb"+sf,{});Object.keys(l).sort().forEach(k=>{const [a,d]=sp(k),e=l[k];L.push([N,a.startsWith("m:")?"Anggota":"Grup",a.slice(2),d,X_NM[e.t]||e.t,+e.j||0,e.n||""])});
     const c=localStorage.getItem("shift_cfg3"+sf);if(c)P.push(["shift_cfg3"+sf,c])}
   for(const k of ["shift_plant","shift_grp","shift_cmp","shift_lbset","shift_jw","shift_cutiq"]){const v=localStorage.getItem(k);if(v!==null)P.push([k,v])}
-  return [["Anggota",A],["Cuti dan tukar grup",J],["Cuti dan tukar anggota",JA],["Lembur",L],["Pengaturan",P]]}
+  return [["Anggota",A],["Cuti dan tukar grup",J],["Cuti dan tukar anggota",JA],["Lembur",L],["Catatan pribadi",C],["Pengaturan",P]]}
 const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^-1)>>>0};
 function zipStore(files){const te=new TextEncoder(),parts=[],cen=[];let off=0;
@@ -964,6 +973,7 @@ function xToData(S){const o={},pl={},gk={},sh={},jn={};
   each("Cuti dan tukar anggota",4,(r,sf)=>{const d=D(r[2]),s=sh[T(r[3]).toLowerCase()];if(!T(r[1])||!d||!s)return false;put("shift_mov"+sf,T(r[1])+"|"+d,s);if(T(r[4]))put("shift_movn"+sf,T(r[1])+"|"+d,T(r[4]).slice(0,80))});
   each("Lembur",6,(r,sf)=>{const an=T(r[1]).toLowerCase().startsWith("a"),nm=T(r[2]),d=D(r[3]),t=jn[T(r[4]).toLowerCase()],j=+String(r[5]).replace(",",".");
     if(!nm||!d||!t||!(j>0)||(!an&&!GR.includes(nm.toUpperCase())))return false;const e={t,j:Math.min(16,Math.round(j*2)/2)};if(T(r[6]))e.n=T(r[6]).slice(0,80);put("shift_lb"+sf,(an?"m:"+nm:"g:"+nm.toUpperCase())+"|"+d,e)});
+  (S["Catatan pribadi"]||[]).slice(1).forEach((r,i)=>{if(!r.some(c=>T(c)!==""))return;const d=D(r[0]);if(!d||!T(r[1])){bad.push("Catatan pribadi baris "+(i+2));return}put("shift_notes",d,String(r[1]).slice(0,500))});
   (S["Pengaturan"]||[]).slice(1).forEach((r,i)=>{const k=T(r[0]);if(!k)return;if(!/^shift_(cfg3(_[a-z]+)?|plant|grp|cmp|lbset|jw|cutiq)$/.test(k)){bad.push("Pengaturan baris "+(i+2));return}
     try{o[k]=JSON.parse(typeof r[1]==="number"?String(r[1]):T(r[1]))}catch(e){bad.push("Pengaturan baris "+(i+2))}});
   return {o,bad}}
