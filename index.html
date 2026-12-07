@@ -116,6 +116,20 @@ td.dtcol{white-space:nowrap;padding-right:12px}
 .strip7 button{min-height:60px;border:0;border-radius:12px;cursor:pointer;color:var(--tile);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px}
 .strip7 button b{font-size:16px}.strip7 button span{font-size:12.5px}
 .strip7 button.mo{box-shadow:inset 0 0 0 2.5px var(--acc)}
+.strip7 button i{font-style:normal;font-size:11.5px;font-weight:800;background:#11803d;color:#fff;border-radius:999px;padding:0 6px;line-height:1.5}
+.lbrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lbbtn{min-height:50px;border-radius:14px;border:0;cursor:pointer;font-weight:700;font-size:16px;background:var(--zone);color:var(--ink);padding:4px 6px;line-height:1.2}
+.lbbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center;margin-top:10px}
+.step b{text-align:center;font-size:20px}
+.lbres{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--zone);font-size:16.5px;line-height:1.45}
+.lbres b{font-size:18px}
+.seg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lbsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.lbsum div{background:var(--zone);border-radius:16px;padding:10px 4px;text-align:center}
+.lbsum b{display:block;font-size:24px;line-height:1.15;font-weight:800}.lbsum small{font-size:14px;font-weight:600;color:var(--mut)}
+.lbsum .rp{grid-column:1/-1}.lbsum .rp b{font-size:26px}
+.mmode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--zone);border-radius:14px;padding:4px;margin-top:12px}
 .strip7 .wk{grid-column:1/-1;font-size:14.5px;font-weight:700;color:var(--mut);margin-top:8px}
 textarea{width:100%;min-height:140px;font-size:17px;padding:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;background:var(--bg)}
 .empty{background:var(--zone);border-radius:16px;padding:14px 16px;font-size:16.5px;margin:0}
@@ -188,6 +202,10 @@ select{width:100%;min-height:52px;font-size:17px;font-weight:700;color:var(--ink
 details{margin-top:14px;background:var(--card);border-radius:22px;padding:4px 18px;box-shadow:inset 0 0 0 1px var(--line)}
 #memSet{background:var(--bg);border-radius:16px}
 summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;border-radius:12px}
+.help h3{font-size:19px;font-weight:800;margin:20px 0 6px}.help h3:first-of-type{margin-top:6px}
+.help p,.help li{font-size:16.5px;line-height:1.6;margin:0 0 8px}.help ol,.help ul{margin:0 0 8px;padding-left:22px}
+.help b{font-weight:700}.help .last{margin-bottom:16px}
+.hlink{background:none;border:0;padding:0;margin-top:6px;font-size:16px;font-weight:700;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 label{display:block;font-size:15.5px;font-weight:600;margin:14px 0 6px;color:var(--mut)}
 input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;background:var(--bg)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -209,6 +227,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
 <header class="strip">
   <h1>Jadwal Shift</h1>
   <p id="sub">Grup A–D, lengkap dengan tanggal merah</p>
+  <button class="hlink" id="helpBtn">Cara pakai</button>
 </header>
 <main class="wrap">
   <div class="groups plants" id="plants" role="group" aria-label="Pilih pabrik"></div>
@@ -231,8 +250,10 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
 
   <section class="panel" id="claBox"></section>
 
+  <section class="panel" id="lbBox"></section>
+
   <section class="panel" id="rekap">
-    <h2>Rekap CLA anggota</h2>
+    <h2>Rekap CLA dan lembur anggota</h2>
     <div class="pnav">
       <button class="btn arrow" id="rp" aria-label="Periode sebelumnya">‹</button>
       <div id="rpL"></div>
@@ -278,6 +299,64 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
     <div id="cmpOut"></div>
   </section>
 
+  <details id="help" class="help">
+    <summary>Cara pakai</summary>
+    <h3>1. Pasang di layar utama HP</h3>
+    <ul>
+      <li><b>Android (Chrome):</b> ketuk menu ⋮ di kanan atas, lalu <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li>
+      <li><b>iPhone (Safari):</b> ketuk tombol <b>Share</b>, pilih <b>Add to Home Screen</b>, lalu <b>Add</b>.</li>
+    </ul>
+    <p>Setelah terpasang, aplikasi tetap bisa dibuka tanpa internet.</p>
+
+    <h3>2. Pilih pabrik dan grup</h3>
+    <p>Ketuk nama pabrik di atas (Cilacap, Lhoknga, Narogong, Tuban), lalu ketuk grup kamu. Pilihan ini diingat, jadi besok tidak perlu memilih lagi. <b>Semua</b> menampilkan keempat grup dalam satu tabel.</p>
+
+    <h3>3. Membaca kalender</h3>
+    <ul>
+      <li>Warna kotak menunjukkan shift (Malam, Pagi, Sore, Libur, Cuti). Arti tiap warna ada di keterangan tepat di bawah kalender.</li>
+      <li>Angka tanggal dalam lingkaran putih bertulisan merah = tanggal merah. Bertulisan pink = cuti bersama.</li>
+      <li>Titik biru di pojok kiri atas = jadwal hari itu sudah diubah (cuti atau tukar shift).</li>
+      <li>Label hijau <b>CLA</b> = hari ke-7 dari minggu yang dapat CLA.</li>
+      <li>Tombol <b>Jawa</b> menampilkan pasaran (di bawah tanggal) dan tanggal Hijriah (angka kecil di pojok kanan atas). Ketuk lagi untuk menyembunyikan.</li>
+      <li>Kartu paling atas menunjukkan shift hari ini dan besok.</li>
+    </ul>
+
+    <h3>4. Cuti atau tukar shift</h3>
+    <p>Ketuk tanggal di kalender. Di bagian <b>Ubah jadwal</b>, pilih shift baru atau Cuti. Untuk membatalkan, pilih <b>Sesuai pola</b>.</p>
+
+    <h3>5. Mencatat lembur</h3>
+    <ol>
+      <li>Ketuk tanggal lemburnya.</li>
+      <li>Di bagian <b>Lembur</b>, pilih <b>Tambah jam</b> atau <b>Double shift</b> (kalau hari itu jadwalmu masuk), atau <b>Masuk lembur</b> (kalau hari itu jadwalmu libur).</li>
+      <li>Atur jumlah jam dengan tombol − dan +.</li>
+    </ol>
+    <p>Masuk sesuai jadwal di tanggal merah sudah dihitung lembur otomatis, tidak perlu dicatat.</p>
+    <p>Hasilnya terkumpul di <b>Rekap lembur</b> per periode 16–15. Isi upah sebulan di <b>Dasar hitungan</b> kalau ingin melihat perkiraan rupiahnya. Upah hanya tersimpan di HP ini. Angka resmi tetap dari payroll.</p>
+
+    <h3>6. CLA</h3>
+    <p>Periode dihitung tanggal 16 sampai 15. Minggu dihitung per 7 hari mulai tanggal 16, apa pun harinya. Masuk kerja 6 hari dalam satu minggu = 1 CLA. Cuti dan libur tidak dihitung hari kerja. Rincian per minggu ada di kotak <b>CLA Grup</b>.</p>
+
+    <h3>7. Rekap anggota (untuk yang mengurus regu)</h3>
+    <ol>
+      <li>Buka <b>Daftar anggota</b>, tulis satu orang per baris: Nama, Grup. Contoh: Budi Santoso, A. Lalu <b>Simpan daftar</b>.</li>
+      <li>Ketuk <b>Ubah</b> di samping nama. Pilih <b>Cuti / tukar</b> atau <b>Lembur</b>, lalu ketuk tanggalnya. Ketuk berulang untuk mengganti isinya.</li>
+      <li>Ketuk <b>Salin rekap</b>, lalu tempel di WA atau Excel.</li>
+    </ol>
+
+    <h3>8. Fitur lain</h3>
+    <ul>
+      <li><b>Setahun:</b> jadwal semua grup periode 16 Desember – 15 Desember. 1 = Pagi, 2 = Sore, 3 = Malam.</li>
+      <li><b>Tanggal merah di hari libur:</b> tanggal merah yang jatuh saat grupmu libur.</li>
+      <li><b>Bandingkan dua grup:</b> cari hari libur bareng, bisa beda pabrik.</li>
+      <li>Panah ‹ › untuk pindah bulan. Tombol <b>Hari ini</b> untuk kembali ke bulan sekarang.</li>
+    </ul>
+
+    <h3>9. Cadangan data</h3>
+    <p>Anggota, cuti, lembur, dan upah hanya tersimpan di HP ini. Data bisa hilang kalau ganti HP atau menghapus data browser. Sesekali buka <b>Cadangan data</b>, ketuk <b>Salin cadangan</b>, lalu kirim ke WA sendiri. Untuk mengembalikan, tempel teksnya di kotak Pulihkan.</p>
+
+    <h3>10. Kalau tampilan belum berubah setelah update</h3>
+    <p class="last">Tutup aplikasinya sampai benar-benar keluar, lalu buka lagi.</p>
+  </details>
   <details id="set">
     <summary>Pengaturan (tidak perlu diubah)</summary>
     <label for="pat">Pola siklus (M = malam, P = pagi, S = sore, L = libur)</label>
@@ -301,7 +380,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
   </details>
   <details id="bak">
     <summary>Cadangan data</summary>
-    <p class="note" style="margin-top:0">Daftar anggota, catatan cuti, tukar shift, dan pengaturan hanya tersimpan di HP ini. Simpan cadangannya di WA atau catatan supaya tidak hilang saat ganti HP atau hapus data browser.</p>
+    <p class="note" style="margin-top:0">Daftar anggota, catatan cuti, tukar shift, lembur, upah, dan pengaturan hanya tersimpan di HP ini. Simpan cadangannya di WA atau catatan supaya tidak hilang saat ganti HP atau hapus data browser.</p>
     <p class="note" id="bakInfo"></p>
     <div class="row"><button class="btn" id="bakCopy">Salin cadangan</button></div>
     <textarea id="bakOut" hidden readonly aria-label="Teks cadangan"></textarea>
@@ -353,7 +432,7 @@ const PLANTS={
  narogong:{nama:"Narogong",sfx:"_nar",ord:["M","P","S","L"],kode:null,def:{pat:"P P P P P L L M M M M M L L S S S S S L",start:"2027-01-17",off:[0,15,10,5],h:{M:"00.00–08.00",P:"08.00–16.00",S:"16.00–24.00"}}},
  tuban:{nama:"Tuban",sfx:"_tbn",ord:["M","P","S","L"],kode:{M:"G",P:"D",S:"S",L:"OFF"},def:{pat:"P P P P P L L M M M M M L L S S S S S L",start:"2027-01-17",off:[0,15,10,5],h:{M:"00.00–08.00",P:"08.00–16.00",S:"16.00–24.00"}}}};
 let plant=load("shift_plant","cilacap");if(!PLANTS[plant])plant="cilacap";
-let DEF,ORD,cfg,ov,members,mov,medit=null;
+let DEF,ORD,cfg,ov,members,mov,lb,medit=null,mmode="c";
 const sk=k=>k+PLANTS[plant].sfx;
 function loadPlant(){
   const P=PLANTS[plant],sv=load(sk("shift_cfg3"),{});
@@ -362,6 +441,7 @@ function loadPlant(){
   ov=load(sk("shift_ov"),{});
   members=load(sk("shift_members"),[]);
   mov=load(sk("shift_mov"),{});
+  lb=load(sk("shift_lb"),{});
   medit=null;
 }
 loadPlant();
@@ -381,7 +461,7 @@ const pasOf=(y,m,d)=>{const n=dI(y,m,d)-dI(1945,7,17);return ((n%5)+5)%5};
 const HEP=1948439.5,hJD=(y,m,d)=>d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+HEP-1;
 function civ(x){const jd=x+2440587.5,y=Math.floor((30*(jd-HEP)+10646)/10631),m=Math.min(12,Math.ceil((jd-(29+hJD(y,1,1)))/29.5)+1);return {y,m,d:Math.round(jd-hJD(y,m,1)+1)}}
 const HMS=(()=>{const R=[[/^Isra Mikraj/,7,27],[/^Idulfitri \d+ H$/,10,1],[/^Iduladha/,12,10],[/^Tahun Baru Islam/,1,1],[/^Maulid/,3,12]];
-  const M=[];for(let y=1440;y<=1470;y++)for(let m=1;m<=12;m++)M.push({y,m,st:Math.round(hJD(y,m,1)-2440587.5),fx:false});
+  const M=[];for(let y=1380;y<=1520;y++)for(let m=1;m<=12;m++)M.push({y,m,st:Math.round(hJD(y,m,1)-2440587.5),fx:false});
   const C=M.map(o=>o.st),fix=[];
   for(const k of Object.keys(HOL)){const r=R.find(r=>r[0].test(HOL[k][0]));if(!r)continue;const a=parse(k),x=dI(a.y,a.m,a.d);
     for(const s of [0,-1,1,-2,2]){const c=civ(x+s);if(c.m===r[1]&&c.d===r[2]){const i=M.findIndex(o=>o.y===c.y&&o.m===c.m);if(i>=0){M[i].st=x-(r[2]-1);M[i].fx=true;fix.push(i)}break}}}
@@ -395,7 +475,8 @@ const HMS=(()=>{const R=[[/^Isra Mikraj/,7,27],[/^Idulfitri \d+ H$/,10,1],[/^Idu
     for(let j=a;j<b-1;j++)M[j+1].st=M[j].st+L[j-a]}
   return M})();
 function hij(y,m,d){const x=dI(y,m,d);let lo=0,hi=HMS.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(HMS[md].st<=x)lo=md;else hi=md-1}
-  const o=HMS[lo];return {y:o.y,m:o.m,d:x-o.st+1,pasti:o.fx}}
+  const o=HMS[lo];if(x<HMS[0].st||x>HMS[HMS.length-1].st+29){const c=civ(x);return {y:c.y,m:c.m,d:c.d,pasti:false}}
+  return {y:o.y,m:o.m,d:x-o.st+1,pasti:o.fx}}
 let sel=key(vy,vm,now.getDate());
 const YEARS=[...new Set(Object.keys(HOL).map(k=>+k.slice(0,4)))].filter(y=>Object.keys(HOL).filter(k=>k.startsWith(y+"-")).length>=5).sort();
 const hasData=y=>YEARS.includes(y);
@@ -455,6 +536,7 @@ function renderDetail(){
   h+=`<label>Ubah jadwal Grup ${g} di tanggal ini (cuti atau tukar shift)</label>
    <div class="ovrow">${["M","P","S","L","C"].map(t=>`<button class="ovbtn k-${t}" data-ov="${t}" data-g="${g}" aria-pressed="${hasOv&&ov[g+"|"+sel]===t}">${NAMA[t]}</button>`).join("")}
    <button class="ovbtn plain" data-ov="" data-g="${g}" aria-pressed="${!hasOv}">Sesuai pola</button></div>`;
+  if(grp!=="Semua")h+=`<label>Lembur Grup ${g} di tanggal ini</label>`+lbEditor("g:"+g,sel,s);
   $("detail").innerHTML=h;
 }
 function renderSummary(){
@@ -498,6 +580,50 @@ function weeks(st,en,isWork){const r=[];let w=0;
   for(let a=new Date(st);a<=en;a=addD(a,7)){w++;const b=addD(a,6)<=en?addD(a,6):en,full=dayIdx(b)-dayIdx(a)===6;let n=0;
     for(let d=new Date(a);d<=b;d=addD(d,1))if(isWork(kOf(d)))n++;r.push({w,a,b,n,full,ok:full&&n>=6})}return r}
 const pLabel=(st,en)=>`${st.getDate()} ${BULAN[st.getMonth()]} ${st.getFullYear()} – ${en.getDate()} ${BULAN[en.getMonth()]} ${en.getFullYear()}`;
+/* ---------- lembur ---------- */
+let LBS=Object.assign({upah:0,sk:5,red:true},load("shift_lbset",{}));
+const LBT={jam:"Tambah jam",dbl:"Double shift",lib:"Masuk hari libur"};
+function eqJam(libur,h){if(h<=0)return 0;if(!libur)return 1.5+Math.max(0,h-1)*2;
+  const n=LBS.sk==6?7:8,a=Math.min(h,n),b=Math.min(Math.max(h-n,0),1),c=Math.max(h-n-1,0);return a*2+b*3+c*4}
+/* satu hari: s = shift terjadwal, e = catatan lembur. Hasil {jam, eq, ket} atau null */
+function lbDay(k,s,e){const ho=HOL[k],red=!!(ho&&ho[1]==="L"),wk="MPS".includes(s);
+  if(wk){const ex=e?(e.t==="dbl"?8:+e.j||0):0;
+    if(red&&LBS.red){const h=8+ex;return {jam:h,eq:eqJam(true,h),ket:"Tanggal merah"+(ex?" + "+(e.t==="dbl"?"double shift":ex+" jam"):"")}}
+    return ex?{jam:ex,eq:eqJam(false,ex),ket:e.t==="dbl"?"Double shift":"Tambah "+ex+" jam"}:null}
+  const hl=e?(e.t==="dbl"?8:+e.j||0):0;
+  if(hl>0)return {jam:hl,eq:eqJam(true,hl),ket:(red?"Masuk tanggal merah (jadwal libur)":"Masuk hari libur")+", "+hl+" jam"};
+  return null}
+function lbList(st,en,shiftFn,pre){const r=[];for(let d=new Date(st);d<=en;d=addD(d,1)){const k=kOf(d),x=lbDay(k,shiftFn(k),lb[pre+"|"+k]);if(x)r.push(Object.assign({k,d:new Date(d)},x))}return r}
+const sumL=r=>({jam:r.reduce((a,x)=>a+x.jam,0),eq:r.reduce((a,x)=>a+x.eq,0)});
+const nf=x=>(Math.round(x*10)/10).toLocaleString("id-ID");
+const rp=x=>"Rp"+Math.round(x).toLocaleString("id-ID");
+function lbEditor(pre,k,s){const e=lb[pre+"|"+k],wk="MPS".includes(s);
+  if(e){if(wk&&e.t==="lib")e.t="jam";if(!wk&&e.t!=="lib"){e.j=e.t==="dbl"?8:e.j;e.t="lib"}}const cur=e?e.t:"";
+  const opts=wk?[["","Tidak ada"],["jam","Tambah jam"],["dbl","Double shift"]]:[["","Tidak ada"],["lib","Masuk lembur"]];
+  let h=`<div class="lbrow">${opts.map(([t,l])=>`<button class="lbbtn" data-lb="${t}" aria-pressed="${cur===t}">${l}</button>`).join("")}</div>`;
+  if(e&&(e.t==="jam"||e.t==="lib"))h+=`<div class="step"><button class="btn" data-lbj="-1" aria-label="Kurangi jam">−</button><b>${e.j} jam</b><button class="btn" data-lbj="1" aria-label="Tambah jam">+</button></div>`;
+  const x=lbDay(k,s,e);
+  h+=x?`<p class="lbres">${nf(x.jam)} jam aktual = <b>${nf(x.eq)} jam lembur dihitung</b><br><small>${esc(x.ket)}</small>${LBS.upah>0?`<br>Perkiraan ${rp(x.eq*LBS.upah/173)}`:""}</p>`:"";
+  return h}
+function renderLB(){
+  if(grp==="Semua"){$("lbBox").hidden=true;return}
+  $("lbBox").hidden=yr;const g=grp,{st,en}=periodOf(sel),r=lbList(st,en,k=>shift(k,g),"g:"+g),t=sumL(r);
+  const cla=PLANTS[plant].cla?weeks(st,en,k=>work(k,g)).filter(x=>x.ok).length:null;
+  let h=`<h2>Rekap lembur Grup ${g}</h2><p class="big" style="font-weight:600">Periode ${pLabel(st,en)}</p>
+   <div class="lbsum"><div><b>${nf(t.jam)}</b><small>jam aktual</small></div><div><b>${nf(t.eq)}</b><small>jam lembur dihitung</small></div><div><b>${cla===null?"–":cla}</b><small>CLA</small></div>
+   ${LBS.upah>0?`<div class="rp"><b>${rp(t.eq*LBS.upah/173)}</b><small>perkiraan upah lembur (di luar CLA)</small></div>`:""}</div>`;
+  h+=r.length?`<table><tbody>${r.map(x=>`<tr><td class="dtcol"><b>${fmt(x.d)}</b></td><td>${esc(x.ket)}</td><td class="r"><b>${nf(x.eq)}</b> jam</td></tr>`).join("")}</tbody></table>`
+   :`<p class="empty">Belum ada lembur di periode ini. Ketuk tanggal di kalender, lalu isi bagian "Lembur" di bawah jadwalnya.</p>`;
+  h+=`<details id="lbSet"><summary>Dasar hitungan</summary>
+   <label for="lbUpah">Upah sebulan (gaji pokok + tunjangan tetap), hanya tersimpan di HP ini</label>
+   <input id="lbUpah" type="number" inputmode="numeric" min="0" placeholder="Contoh: 6000000" value="${LBS.upah||""}">
+   <label>Hari kerja per minggu (untuk lembur di hari libur dan tanggal merah)</label>
+   <div class="seg2"><button class="lbbtn" data-sk="5" aria-pressed="${LBS.sk==5}">5 hari (8 jam)</button><button class="lbbtn" data-sk="6" aria-pressed="${LBS.sk==6}">6 hari (7 jam)</button></div>
+   <label>Masuk sesuai jadwal di tanggal merah</label>
+   <div class="seg2"><button class="lbbtn" data-red="1" aria-pressed="${LBS.red}">Dihitung lembur</button><button class="lbbtn" data-red="0" aria-pressed="${!LBS.red}">Tidak dihitung</button></div>
+   <p class="note">Hitungan mengikuti PP 35/2021. Hari kerja: jam pertama ×1,5, jam berikutnya ×2. Hari libur dan tanggal merah (${LBS.sk==6?"7 jam pertama ×2, jam ke-8 ×3, jam ke-9 dan 10 ×4":"8 jam pertama ×2, jam ke-9 ×3, jam ke-10 dan 11 ×4"}). Upah per jam = upah sebulan ÷ 173. Ini perkiraan, angka resmi tetap dari payroll. CLA tidak ikut dirupiahkan.</p>
+  </details>`;
+  const open=$("lbSet")&&$("lbSet").open;$("lbBox").innerHTML=h;if(open)$("lbSet").open=true}
 function renderRekap(){
   const {st,en}=periodOf(sel);
   $("rpL").textContent="Periode "+pLabel(st,en);
@@ -505,18 +631,23 @@ function renderRekap(){
   if(!members.length){$("mem").innerHTML=`<p class="empty">Belum ada anggota. Buka "Daftar anggota" di bawah, isi nama dan grup, lalu simpan. Angka di atas adalah CLA per grup kalau tidak ada yang cuti.</p>`;$("medit").innerHTML="";return}
   $("mem").innerHTML=`<table class="mt"><tbody>${members.map((m,i)=>{const ws=weeks(st,en,k=>"MPS".includes(shiftM(k,m))),ok=ws.filter(x=>x.ok);
     const ed=Object.keys(mov).some(x=>{if(!x.startsWith(m.n+"|"))return false;const d=x.slice(m.n.length+1);return d>=kOf(st)&&d<=kOf(en)});
-    return `<tr><td><b>${esc(m.n)}</b><small>Grup ${m.g}${ed?" · ada cuti/tukar":""}</small></td><td class="r"><b style="font-size:22px">${ok.length}</b> CLA<small>${ok.length?"Minggu "+ok.map(x=>x.w).join(", "):"–"}</small></td><td class="r"><button class="mbtn" data-m="${i}" aria-pressed="${medit===i}">${medit===i?"Tutup":"Cuti"}</button></td></tr>`}).join("")}</tbody></table>`;
+    return `<tr><td><b>${esc(m.n)}</b><small>Grup ${m.g}${ed?" · ada cuti/tukar":""}</small></td><td class="r"><b style="font-size:22px">${ok.length}</b> CLA<small>${ok.length?"Minggu "+ok.map(x=>x.w).join(", "):"–"}</small>${(()=>{const t=sumL(lbList(st,en,k=>shiftM(k,m),"m:"+m.n));return t.eq?`<small style="color:var(--ok);font-weight:700">Lembur ${nf(t.eq)} jam</small>`:""})()}</td><td class="r"><button class="mbtn" data-m="${i}" aria-pressed="${medit===i}">${medit===i?"Tutup":"Ubah"}</button></td></tr>`}).join("")}</tbody></table>`;
   if(medit===null||!members[medit]){$("medit").innerHTML="";return}
-  const m=members[medit];let h=`<p class="big" style="margin:14px 0 0">Jadwal ${esc(m.n)} (Grup ${m.g})</p><p class="note" style="margin:2px 0 0">Ketuk tanggal untuk mengganti shift atau cuti. Ketuk berulang sampai kembali sesuai pola.</p><div class="strip7">`;
+  const m=members[medit];let h=`<p class="big" style="margin:14px 0 0">Jadwal ${esc(m.n)} (Grup ${m.g})</p>
+   <div class="mmode" role="group" aria-label="Yang diubah"><button class="g" data-mm="c" aria-pressed="${mmode==="c"}">Cuti / tukar</button><button class="g" data-mm="l" aria-pressed="${mmode==="l"}">Lembur</button></div>
+   <p class="note" style="margin:8px 0 0">${mmode==="c"?"Ketuk tanggal untuk mengganti shift atau cuti. Ketuk berulang sampai kembali sesuai pola.":"Ketuk tanggal berulang. Hari masuk: +2 jam, +4 jam, double shift, kosong. Hari libur: 4 jam, 8 jam, kosong. Tanggal merah yang dijadwalkan masuk sudah dihitung otomatis."}</p><div class="strip7">`;
+  const lbB=x=>!x?"":x.t==="dbl"?"D":x.t==="jam"?"+"+x.j:x.j+"j";
   weeks(st,en,()=>0).forEach(x=>{h+=`<div class="wk">Minggu ${x.w}: ${fmt(x.a)} – ${fmt(x.b)}</div>`;
-    for(let d=new Date(x.a);d<=x.b;d=addD(d,1)){const k=kOf(d),t=shiftM(k,m);h+=`<button class="k-${t}${mov[m.n+"|"+k]?" mo":""}" data-mk="${k}"><b>${d.getDate()}</b><span>${NAMA[t]}</span></button>`}});
+    for(let d=new Date(x.a);d<=x.b;d=addD(d,1)){const k=kOf(d),t=shiftM(k,m),e=lb["m:"+m.n+"|"+k];h+=`<button class="k-${t}${mov[m.n+"|"+k]?" mo":""}" data-mk="${k}"><b>${d.getDate()}</b><span>${NAMA[t]}</span>${e?`<i>${lbB(e)}</i>`:""}</button>`}});
+  const tl=lbList(st,en,k=>shiftM(k,m),"m:"+m.n),tt=sumL(tl);
+  if(tl.length)h+=`</div><p class="lbres" style="margin-top:12px">Lembur ${esc(m.n)}: ${nf(tt.jam)} jam aktual = <b>${nf(tt.eq)} jam lembur dihitung</b>.<br><small>${tl.map(x=>fmt(x.d)+": "+esc(x.ket)).join(" · ")}</small></p><div>`;
   $("medit").innerHTML=h+"</div>";
 }
 function rekapText(){const {st,en}=periodOf(sel);
-  let t="Rekap CLA periode "+pLabel(st,en)+"\n";
+  let t="Rekap CLA dan lembur periode "+pLabel(st,en)+"\n";
   if(!members.length){GR.forEach(g=>{t+="Grup "+g+"\t"+weeks(st,en,k=>work(k,g)).filter(x=>x.ok).length+"\n"});return t}
-  t+="Nama\tGrup\tCLA\tMinggu\n";
-  members.forEach(m=>{const ok=weeks(st,en,k=>"MPS".includes(shiftM(k,m))).filter(x=>x.ok);t+=m.n+"\t"+m.g+"\t"+ok.length+"\t"+(ok.map(x=>x.w).join(", ")||"-")+"\n"});return t}
+  t+="Nama\tGrup\tCLA\tMinggu\tJam lembur aktual\tJam lembur dihitung\n";
+  members.forEach(m=>{const ok=weeks(st,en,k=>"MPS".includes(shiftM(k,m))).filter(x=>x.ok),l=sumL(lbList(st,en,k=>shiftM(k,m),"m:"+m.n));t+=m.n+"\t"+m.g+"\t"+ok.length+"\t"+(ok.map(x=>x.w).join(", ")||"-")+"\t"+nf(l.jam)+"\t"+nf(l.eq)+"\n"});return t}
 let yr=false;
 function renderYear(){
   $("mon").textContent=vy;
@@ -605,7 +736,7 @@ function all(){
   $("next").setAttribute("aria-label",yr?"Tahun berikutnya":"Bulan berikutnya");
   renderGroups();renderToday();renderLP();renderCmp();
   yr?renderYear():grp==="Semua"?renderTable():renderCal();
-  renderLegend();renderDetail();renderCLA();renderRekap();renderSummary();
+  renderLegend();renderDetail();renderCLA();renderLB();renderRekap();renderSummary();
 }
 
 const setSub=()=>{$("sub").textContent=PLANTS[plant].nama+" · Grup A–D, tanggal merah "+(YEARS.length?YEARS[0]+"–"+YEARS[YEARS.length-1]:"");
@@ -617,17 +748,30 @@ const syncSel=()=>{sel=(vy===now.getFullYear()&&vm===now.getMonth())?key(vy,vm,n
 $("prev").onclick=()=>{if(yr){vy--;vm=vy===now.getFullYear()?now.getMonth():0}else{vm--;if(vm<0){vm=11;vy--}}syncSel();all()};
 $("next").onclick=()=>{if(yr){vy++;vm=vy===now.getFullYear()?now.getMonth():0}else{vm++;if(vm>11){vm=0;vy++}}syncSel();all()};
 $("yrBtn").onclick=()=>{const a=parse(sel);if(!yr)vy=a.y+(a.m===11&&a.d>=16?1:0);else{vy=a.y;vm=a.m}yr=!yr;all()};
+$("helpBtn").onclick=()=>{const d=$("help");d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})};
 $("jwBtn").onclick=()=>{jw=!jw;store("shift_jw",jw);all()};
 $("today").onclick=()=>{yr=false;vy=now.getFullYear();vm=now.getMonth();sel=key(vy,vm,now.getDate());all()};
 $("groups").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;grp=b.dataset.g;store("shift_grp",grp);all()};
 $("cal").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;yr=false;sel=b.dataset.k;const a=parse(sel);
   if(a.m!==vm||a.y!==vy){vy=a.y;vm=a.m}all();$("detail").scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("detail").addEventListener("click",e=>{const b=e.target.closest("[data-lb],[data-lbj]");if(!b||grp==="Semua")return;const kk="g:"+grp+"|"+sel;
+  if(b.dataset.lb!==undefined){const t=b.dataset.lb;if(!t)delete lb[kk];else lb[kk]={t,j:t==="jam"?2:t==="lib"?8:8}}
+  else{const x=lb[kk];if(!x)return;x.j=Math.min(16,Math.max(1,x.j+(+b.dataset.lbj)))}
+  store(sk("shift_lb"),lb);renderDetail();renderLB()});
+$("lbBox").addEventListener("click",e=>{const b=e.target.closest("[data-sk],[data-red]");if(!b)return;
+  if(b.dataset.sk)LBS.sk=+b.dataset.sk;else LBS.red=b.dataset.red==="1";store("shift_lbset",LBS);renderDetail();renderLB();renderRekap()});
+$("lbBox").addEventListener("change",e=>{if(e.target.id!=="lbUpah")return;LBS.upah=Math.max(0,parseInt(e.target.value,10)||0);store("shift_lbset",LBS);renderDetail();renderLB()});
 $("detail").onclick=e=>{const b=e.target.closest("[data-ov]");if(!b)return;const k=b.dataset.g+"|"+sel;
   if(!b.dataset.ov||b.dataset.ov===base(sel,b.dataset.g))delete ov[k];else ov[k]=b.dataset.ov;store(sk("shift_ov"),ov);all()};
 $("rp").onclick=()=>{const {st}=periodOf(sel),d=new Date(st.getFullYear(),st.getMonth()-1,16);sel=kOf(d);vy=d.getFullYear();vm=d.getMonth();all()};
 $("rn").onclick=()=>{const {st}=periodOf(sel),d=new Date(st.getFullYear(),st.getMonth()+1,16);sel=kOf(d);vy=d.getFullYear();vm=d.getMonth();all()};
 $("mem").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const i=+b.dataset.m;medit=medit===i?null:i;renderRekap()};
-$("medit").onclick=e=>{const b=e.target.closest("[data-mk]");if(!b||medit===null)return;const m=members[medit],k=b.dataset.mk,kk=m.n+"|"+k;
+$("medit").onclick=e=>{const mm=e.target.closest("[data-mm]");if(mm){mmode=mm.dataset.mm;renderRekap();return}
+  const b=e.target.closest("[data-mk]");if(!b||medit===null)return;const m=members[medit],k=b.dataset.mk,kk=m.n+"|"+k;
+  if(mmode==="l"){const lk="m:"+kk,x=lb[lk],wk="MPS".includes(shiftM(k,m));
+    const seq=wk?[null,{t:"jam",j:2},{t:"jam",j:4},{t:"dbl",j:8}]:[null,{t:"lib",j:4},{t:"lib",j:8}];
+    const i=x?seq.findIndex(o=>o&&o.t===x.t&&o.j===x.j):0,nx=seq[(i+1)%seq.length];
+    if(nx)lb[lk]=nx;else delete lb[lk];store(sk("shift_lb"),lb);renderRekap();return}
   const baseS=shift(k,m.g),opts=["C","L","M","P","S"].filter(x=>x!==baseS),cur=mov[kk];
   const idx=cur?opts.indexOf(cur):-1,nx=idx<opts.length-1?opts[idx+1]:null;
   if(!nx)delete mov[kk];else mov[kk]=nx;
@@ -651,8 +795,8 @@ document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,sele
 /* ---------- cadangan data ---------- */
 const BAK_PRE="JADWALSHIFT1:";
 function bakKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("shift_"))ks.push(k)}}catch(e){}return ks}
-function bakInfo(){let m=0,c=0;for(const p of Object.keys(PLANTS)){const sf=PLANTS[p].sfx;m+=load("shift_members"+sf,[]).length;c+=Object.keys(load("shift_mov"+sf,{})).length+Object.keys(load("shift_ov"+sf,{})).length}
-  $("bakInfo").textContent=`Tersimpan di HP ini: ${m} anggota, ${c} catatan cuti/tukar shift.`}
+function bakInfo(){let m=0,c=0,l=0;for(const p of Object.keys(PLANTS)){const sf=PLANTS[p].sfx;m+=load("shift_members"+sf,[]).length;c+=Object.keys(load("shift_mov"+sf,{})).length+Object.keys(load("shift_ov"+sf,{})).length;l+=Object.keys(load("shift_lb"+sf,{})).length}
+  $("bakInfo").textContent=`Tersimpan di HP ini: ${m} anggota, ${c} catatan cuti/tukar shift, ${l} catatan lembur.`}
 function bakMake(){const o={};for(const k of bakKeys()){try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}}
   o._dibuat=new Date().toISOString().slice(0,10);
   return BAK_PRE+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
@@ -669,7 +813,7 @@ $("bakRestore").onclick=()=>{
   bakArm=false;$("bakRestore").textContent="Pulihkan";
   for(const k of bakKeys())try{localStorage.removeItem(k)}catch(e){}
   for(const [k,v] of Object.entries(o))if(k.startsWith("shift_"))store(k,v);
-  plant=load("shift_plant","cilacap");if(!PLANTS[plant])plant="cilacap";grp=load("shift_grp","A");cmp=load("shift_cmp",null);
+  plant=load("shift_plant","cilacap");if(!PLANTS[plant])plant="cilacap";grp=load("shift_grp","A");cmp=load("shift_cmp",null);LBS=Object.assign({upah:0,sk:5,red:true},load("shift_lbset",{}));jw=load("shift_jw",true);
   loadPlant();renderSet();$("memTxt").value=members.map(m=>m.n+", "+m.g).join("\n");setSub();$("bakIn").value="";
   bakInfo();$("bakMsg").textContent="Data berhasil dipulihkan.";all()};
 $("bak").addEventListener("toggle",bakInfo);
