@@ -75,6 +75,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .nt{position:absolute;left:5px;bottom:4px;width:8px;height:8px;border-radius:2px;background:var(--tile);opacity:.75;transform:rotate(45deg)}
 .s-L .nt{background:var(--ink)}
 #pNote{min-height:88px}
+.bal{margin:16px 0 0;padding:14px;border-radius:16px;background:var(--bg)}
+.bal h3{margin:0 0 4px;font-size:19px;font-weight:800}
+.balr{margin-top:12px}.balr div{display:flex;justify-content:space-between;gap:8px;font-size:16.5px;font-weight:700}
+.balr small{display:block;font-size:14.5px;color:var(--mut)}
+.balb{height:10px;border-radius:999px;background:var(--zone);margin:5px 0 3px;overflow:hidden}.balb i{display:block;height:100%;border-radius:999px;background:var(--acc)}
+.balr.lo .balb i{background:var(--ok)}
 .cla{align-self:center;font-size:12px;font-weight:800;background:#11803d;color:#fff;border-radius:999px;padding:0 7px;line-height:1.55}
 .k-M{background:var(--M)}.k-P{background:var(--P)}.k-S{background:var(--S)}.k-C{background:var(--C)}
 .k-L{background:var(--L);color:var(--ink)!important}
@@ -266,6 +272,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
     </div>
     <div class="gstat" id="gstat"></div>
     <div id="mem"></div>
+    <div id="bal"></div>
     <div id="medit"></div>
     <div class="row">
       <button class="btn" id="copy">Salin rekap</button>
@@ -349,6 +356,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
       <li>Buka <b>Daftar anggota</b>, tulis satu orang per baris: Nama, Grup. Contoh: Budi Santoso, A. Lalu <b>Simpan daftar</b>.</li>
       <li>Ketuk <b>Ubah</b> di samping nama. Pilih <b>Cuti / tukar</b> atau <b>Lembur</b>, lalu ketuk tanggalnya. Ketuk berulang untuk mengganti isinya. Di mode Lembur, kolom keterangan muncul untuk tanggal yang terakhir diketuk.</li>
       <li>Ketuk <b>Salin rekap</b>, lalu tempel di WA atau Excel.</li>
+      <li>Kotak <b>Pemerataan lembur</b> mengurutkan anggota dari jam lembur paling sedikit, supaya mudah menentukan giliran lembur berikutnya.</li>
     </ol>
 
     <h3>8. Fitur lain</h3>
@@ -676,14 +684,26 @@ function lbText(){const g=grp,{st,en}=periodOf(sel),r=lbList(st,en,k=>shift(k,g)
   s+="\nTotal: "+nf(t.jam)+" jam aktual = "+nf(t.eq)+" jam lembur dihitung";
   if(LBS.upah>0)s+="\nPerkiraan upah lembur: "+rp(t.eq*LBS.upah/173);
   if(PLANTS[plant].cla){const W=weeks(st,en,k=>workCLA(k,g),hasLbG(g)),gg=W.filter(x=>x.gugur);s+="\nCLA: "+W.filter(x=>x.ok).length+(gg.length?" ("+gg.length+" gugur karena lembur, minggu "+gg.map(x=>x.w).join(", ")+")":"")}return s}
+/* pemerataan lembur anggota: jam aktual per periode dan per tahun jadwal (16 Des – 15 Des) */
+function renderBal(k){if(members.length<2){$("bal").innerHTML="";return}
+  const a=parse(k),y0=(a.m===11&&a.d>=16)?a.y:a.y-1,ys=new Date(y0,11,16),ye=new Date(y0+1,11,15),{st,en}=periodOf(k);
+  const hr=e=>e.t==="dbl"?LJ:+e.j||0,ks=kOf(ys),ke=kOf(ye),ps=kOf(st),pe=kOf(en);
+  const R=members.map(m=>{const pre="m:"+m.n+"|";let y=0,pp=0,n=0;for(const q of Object.keys(lb)){if(!q.startsWith(pre))continue;const d=q.slice(pre.length);if(d<ks||d>ke)continue;const j=hr(lb[q]);y+=j;n++;if(d>=ps&&d<=pe)pp+=j}return {m,y,p:pp,n}}).sort((x,z)=>x.y-z.y||x.p-z.p);
+  const mx=Math.max(...R.map(x=>x.y)),mn=R[0].y,lo=R.filter(x=>x.y===mn);
+  let h=`<div class="bal"><h3>Pemerataan lembur</h3><p class="note" style="margin:0">Jam lembur yang dicatat untuk tiap anggota, diurutkan dari yang paling sedikit. Lembur otomatis tanggal merah tidak ikut dihitung karena mengikuti jadwal. Tahun jadwal 16 Des ${y0} – 15 Des ${y0+1}.</p>`;
+  h+=mx===0?`<p class="note">Belum ada lembur anggota yang tercatat di tahun jadwal ini.</p>`
+   :`<p class="note" style="color:var(--ink);font-weight:700">${mx-mn===0?"Lembur semua anggota sama.":"Paling sedikit: "+lo.map(x=>esc(x.m.n)).join(", ")+". Selisih dengan yang terbanyak "+nf(mx-mn)+" jam."}</p>`
+    +R.map(x=>`<div class="balr${x.y===mn&&mx>mn?" lo":""}"><div><span>${esc(x.m.n)} <small style="display:inline">Grup ${x.m.g}</small></span><span>${nf(x.y)} jam</span></div><div class="balb"><i style="width:${mx?Math.round(x.y/mx*100):0}%"></i></div><small>Periode ini ${nf(x.p)} jam · setahun ${x.n} kali lembur</small></div>`).join("");
+  $("bal").innerHTML=h+"</div>"}
 function renderRekap(){
   const {st,en}=periodOf(sel);
   $("rpL").textContent="Periode "+pLabel(st,en);
   $("gstat").innerHTML=GR.map(g=>{const t=weeks(st,en,k=>workCLA(k,g),hasLbG(g)).filter(x=>x.ok).length;return `<div><b>${t}</b><small>Grup ${g}</small></div>`}).join("");
-  if(!members.length){$("mem").innerHTML=`<p class="empty">Belum ada anggota. Buka "Daftar anggota" di bawah, isi nama dan grup, lalu simpan. Angka di atas adalah CLA per grup kalau tidak ada yang cuti.</p>`;$("medit").innerHTML="";return}
+  if(!members.length){$("bal").innerHTML="";$("mem").innerHTML=`<p class="empty">Belum ada anggota. Buka "Daftar anggota" di bawah, isi nama dan grup, lalu simpan. Angka di atas adalah CLA per grup kalau tidak ada yang cuti.</p>`;$("medit").innerHTML="";return}
   $("mem").innerHTML=`<table class="mt"><tbody>${members.map((m,i)=>{const ws=weeks(st,en,k=>workCLAm(k,m),hasLbM(m)),ok=ws.filter(x=>x.ok);
     const ed=Object.keys(mov).some(x=>{if(!x.startsWith(m.n+"|"))return false;const d=x.slice(m.n.length+1);return d>=kOf(st)&&d<=kOf(en)});
     return `<tr><td><b>${esc(m.n)}</b><small>Grup ${m.g}${ed?" · ada cuti/tukar":""}${cutiY(m.n,mov,parse(sel).y)?" · cuti "+parse(sel).y+": "+cutiY(m.n,mov,parse(sel).y)+" hari":""}</small></td><td class="r"><b style="font-size:22px">${ok.length}</b> CLA<small>${ok.length?"Minggu "+ok.map(x=>x.w).join(", "):"–"}</small>${ws.some(x=>x.gugur)?`<small style="color:var(--red);font-weight:700">${ws.filter(x=>x.gugur).length} gugur</small>`:""}${(()=>{const t=sumL(lbList(st,en,k=>shiftM(k,m),"m:"+m.n,k=>base(k,m.g)));return t.eq?`<small style="color:var(--ok);font-weight:700">Lembur ${nf(t.eq)} jam</small>`:""})()}</td><td class="r"><button class="mbtn" data-m="${i}" aria-pressed="${medit===i}">${medit===i?"Tutup":"Ubah"}</button></td></tr>`}).join("")}</tbody></table>`;
+  renderBal(sel);
   if(medit===null||!members[medit]){$("medit").innerHTML="";return}
   const m=members[medit];let h=`<p class="big" style="margin:14px 0 0">Jadwal ${esc(m.n)} (Grup ${m.g})</p>
    <div class="mmode" role="group" aria-label="Yang diubah"><button class="g" data-mm="c" aria-pressed="${mmode==="c"}">Cuti / tukar</button><button class="g" data-mm="l" aria-pressed="${mmode==="l"}">Lembur</button></div>
