@@ -423,7 +423,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
     <div class="row"><button class="btn" id="bakRestore">Pulihkan</button></div>
     <p class="note" id="bakMsg" aria-live="polite"></p>
   </details>
-  <p class="note">Tanggal merah dari SKB 3 Menteri tentang Hari Libur Nasional dan Cuti Bersama, diperbarui otomatis tiap tahun setelah SKB terbit. Cuti bersama untuk pekerja swasta mengikuti kebijakan perusahaan.</p>
+  <p class="note">Tanggal merah dari SKB 3 Menteri tentang Hari Libur Nasional dan Cuti Bersama, saat ini tersedia untuk 2026 dan 2027. Tahun berikutnya ditambahkan lewat pembaruan aplikasi setelah SKB-nya terbit, tidak otomatis. Cuti bersama untuk pekerja swasta mengikuti kebijakan perusahaan.</p>
 </main>
 <script>
 {
@@ -566,7 +566,7 @@ function renderDetail(){
   let h=`<h2>${HARI[dt.getDay()]}${jw?" "+PAS[pasOf(a.y,a.m,a.d)]:""}, ${a.d} ${BULAN[a.m]} ${a.y}</h2>`;
   if(jw){const q=hij(a.y,a.m,a.d);h+=`<p class="note" style="margin:-4px 0 10px">${q.d} ${HBL[q.m-1]} ${q.y} H${q.pasti?"":" (perkiraan, bisa selisih 1 hari)"}</p>`}
   if(ho)h+=`<p class="big" style="color:var(${ho[1]==="C"?"--cb":"--red"})">${esc(ho[0])}</p>`;
-  else if(!hasData(a.y))h+=`<p class="note" style="margin:0 0 10px">Tanggal merah ${a.y} belum tersedia. Akan terisi otomatis setelah SKB terbit.</p>`;
+  else if(!hasData(a.y))h+=`<p class="note" style="margin:0 0 10px">Tanggal merah ${a.y} belum tersedia. Akan ditambahkan lewat pembaruan aplikasi setelah SKB terbit.</p>`;
   if(grp!=="Semua")h+=`<p class="big">Grup ${g}: <span class="tag k-${s}">${NAMA[s]}</span> ${s!=="L"&&s!=="C"?esc(cfg.h[s]||""):""}</p>`;
   h+=`<table><tbody>${GR.map(x=>{const t=shift(sel,x);return `<tr class="${grp!=="Semua"&&x===g?"currow":""}"><td>Grup ${x}</td><td><span class="tag k-${t}">${NAMA[t]}</span>${ov[x+"|"+sel]?" <small style='color:var(--mut)'>(diubah)</small>":""}</td><td class="r">${t==="L"||t==="C"?"":esc(cfg.h[t]||"")}</td></tr>`}).join("")}</tbody></table>`;
   h+=`<label>Ubah jadwal Grup ${g} di tanggal ini (cuti atau tukar shift)</label>
@@ -586,7 +586,7 @@ function renderSummary(){
   $("stat").innerHTML=ORD.map(s=>`<div class="k-${s}"><b>${c[s]}</b><small>${NAMA[s]}</small></div>`).join("");
   $("sumNote").textContent=`${c.M+c.P+c.S} hari masuk kerja${c.C?", "+c.C+" hari cuti":""}. Masuk di tanggal merah: ${km} hari. Periode payroll 16–15.`;
   const noData=!hasData(st.getFullYear())&&!hasData(en.getFullYear());
-  $("hlist").innerHTML=noData?`<p class="note">Tanggal merah belum tersedia. Akan terisi otomatis setelah SKB terbit.</p>`:list.length?`<table><tbody>${list.map(k=>{const a=parse(k),dt=new Date(a.y,a.m,a.d),s=shift(k,g);
+  $("hlist").innerHTML=noData?`<p class="note">Tanggal merah belum tersedia. Akan ditambahkan lewat pembaruan aplikasi setelah SKB terbit.</p>`:list.length?`<table><tbody>${list.map(k=>{const a=parse(k),dt=new Date(a.y,a.m,a.d),s=shift(k,g);
     return `<tr><td class="dtcol"><b>${a.d} ${B3(a.m)}</b> <span style="color:var(--mut)">${HARI[dt.getDay()].slice(0,3)}</span></td><td style="color:var(${HOL[k][1]==="C"?"--cb":"--red"});font-weight:600">${esc(HOL[k][0])}</td><td class="r"><span class="tag k-${s}">${NAMA[s]}</span></td></tr>`}).join("")}</tbody></table><p class="note">Kolom kanan: jadwal Grup ${g}.</p>`
     :`<p class="note">Tidak ada tanggal merah di periode ini.</p>`;
 }
