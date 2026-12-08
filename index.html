@@ -220,6 +220,10 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bakrem{margin:12px 0;padding:16px 18px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),inset 5px 0 0 var(--acc)}
+.bakrem b{display:block;font-size:17.5px}.bakrem p{margin:4px 0 0;color:var(--mut);font-size:15.5px}.bakrem .row{margin:12px 0 0}
+.btn.pri{background:var(--acc);color:var(--card);box-shadow:none}.btn.pri:hover{filter:brightness(1.1)}
+.btn.lite{padding:0 12px;background:transparent;box-shadow:none;color:var(--mut)}
 @media(max-width:600px){
  .cal{gap:4px}.day{min-height:82px;padding:6px 2px 5px;border-radius:13px}
  .num{font-size:17px;padding:3px 6px}.word{font-size:14px;letter-spacing:-.2px}
@@ -240,6 +244,11 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
 </header>
 <main class="wrap">
   <div class="groups plants" id="plants" role="group" aria-label="Pilih pabrik"></div>
+  <section class="bakrem" id="bakRem" hidden aria-live="polite">
+    <b>Saatnya mencadangkan data</b>
+    <p id="bakRemTxt"></p>
+    <div class="row"><button class="btn pri" id="remXls">Unduh Excel</button><button class="btn" id="remCopy">Salin teks</button><button class="btn lite" id="remLater">Nanti saja</button></div>
+  </section>
   <section class="todayc" id="todayc" aria-live="polite"></section>
   <div class="nav">
     <button class="btn arrow" id="prev" aria-label="Bulan sebelumnya">‹</button>
@@ -369,6 +378,7 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
 
     <h3>9. Cadangan data</h3>
     <p>Anggota, cuti, lembur, dan upah hanya tersimpan di HP ini. Data bisa hilang kalau ganti HP atau menghapus data browser. Sesekali buka <b>Cadangan data</b>, ketuk <b>Salin cadangan</b>, lalu kirim ke WA sendiri. Untuk mengembalikan, tempel teksnya di kotak Pulihkan. Ada juga pilihan satu file Excel: <b>Unduh Excel</b> untuk menyimpan, <b>Pulihkan dari Excel</b> untuk mengembalikan.</p>
+    <p>Kalau ada data baru yang belum dicadangkan, aplikasi akan mengingatkan di bagian atas layar (bawaannya tiap 14 hari). Ketuk <b>Unduh Excel</b> atau <b>Salin teks</b> di pengingat itu, atau <b>Nanti saja</b> untuk diingatkan 3 hari lagi. Jarak pengingat bisa diubah atau dimatikan di <b>Cadangan data</b>.</p>
 
     <h3>10. Kalau tampilan belum berubah setelah update</h3>
     <p class="last">Tutup aplikasinya sampai benar-benar keluar, lalu buka lagi.</p>
@@ -398,6 +408,8 @@ input{width:100%;min-height:50px;font-size:17px;padding:0 12px;border:0;box-shad
     <summary>Cadangan data</summary>
     <p class="note" style="margin-top:0">Daftar anggota, catatan cuti, tukar shift, lembur, upah, dan pengaturan hanya tersimpan di HP ini. Simpan cadangannya di WA atau catatan supaya tidak hilang saat ganti HP atau hapus data browser.</p>
     <p class="note" id="bakInfo"></p>
+    <label for="remIv">Ingatkan untuk mencadangkan</label>
+    <select id="remIv"><option value="7">Tiap 7 hari</option><option value="14">Tiap 14 hari</option><option value="30">Tiap 30 hari</option><option value="0">Jangan ingatkan</option></select>
     <div class="row"><button class="btn" id="bakCopy">Salin cadangan</button></div>
     <textarea id="bakOut" hidden readonly aria-label="Teks cadangan"></textarea>
     <label>Cadangan dalam satu file Excel (.xlsx)</label>
@@ -898,13 +910,15 @@ document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,sele
 const BAK_PRE="JADWALSHIFT1:";
 function bakKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("shift_"))ks.push(k)}}catch(e){}return ks}
 function bakInfo(){let m=0,c=0,l=0;for(const p of Object.keys(PLANTS)){const sf=PLANTS[p].sfx;m+=load("shift_members"+sf,[]).length;c+=Object.keys(load("shift_mov"+sf,{})).length+Object.keys(load("shift_ov"+sf,{})).length;l+=Object.keys(load("shift_lb"+sf,{})).length}
-  $("bakInfo").textContent=`Tersimpan di HP ini: ${m} anggota, ${c} catatan cuti/tukar shift, ${l} catatan lembur.`}
+  $("bakInfo").textContent=`Tersimpan di HP ini: ${m} anggota, ${c} catatan cuti/tukar shift, ${l} catatan lembur. `+(REM.at?`Cadangan terakhir: ${remDate(REM.at)}${remFp()===REM.fp?".":", ada perubahan sesudahnya."}`:"Belum pernah dicadangkan.");
+  $("remIv").value=String(REM.iv)}
 function bakMake(){const o={};for(const k of bakKeys()){try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}}
   o._dibuat=new Date().toISOString().slice(0,10);
   return BAK_PRE+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 $("bakCopy").onclick=async()=>{const t=bakMake();
   try{await navigator.clipboard.writeText(t);$("bakOut").hidden=true;$("bakMsg").textContent="Cadangan tersalin. Tempel di WA (misalnya chat ke diri sendiri) atau catatan."}
-  catch(e){const x=$("bakOut");x.hidden=false;x.value=t;x.focus();x.select();$("bakMsg").textContent="Tidak bisa menyalin otomatis. Teks sudah dipilih di kotak atas, tekan tahan lalu Salin."}};
+  catch(e){const x=$("bakOut");x.hidden=false;x.value=t;x.focus();x.select();$("bakMsg").textContent="Tidak bisa menyalin otomatis. Teks sudah dipilih di kotak atas, tekan tahan lalu Salin."}
+  remDone()};
 let bakArm=false;
 $("bakIn").oninput=()=>{if(bakArm){bakArm=false;$("bakRestore").textContent="Pulihkan";$("bakMsg").textContent=""}};
 $("bakRestore").onclick=()=>{
@@ -918,7 +932,7 @@ function bakApply(o){
   for(const k of bakKeys())try{localStorage.removeItem(k)}catch(e){}
   for(const [k,v] of Object.entries(o))if(k.startsWith("shift_"))store(k,v);
   plant=load("shift_plant","cilacap");if(!PLANTS[plant])plant="cilacap";grp=load("shift_grp","A");cmp=load("shift_cmp",null);LBS=Object.assign({upah:0,sk:5,red:true},load("shift_lbset",{}));jw=load("shift_jw",true);CQ=+load("shift_cutiq",0)||0;notes=load("shift_notes",{});
-  loadPlant();renderSet();$("memTxt").value=members.map(m=>m.n+", "+m.g).join("\n");setSub();bakInfo();all()}
+  loadPlant();renderSet();$("memTxt").value=members.map(m=>m.n+", "+m.g).join("\n");setSub();remDone();all()}
 /* ---------- cadangan Excel (.xlsx) tanpa library ---------- */
 const X_NM={jam:"Tambah jam",dbl:"Double shift",lib:"Masuk lembur"};
 const xe=v=>String(v).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"");
@@ -999,7 +1013,7 @@ function xToData(S){const o={},pl={},gk={},sh={},jn={};
   return {o,bad}}
 let xPend=null;
 $("xlsOut").onclick=()=>{try{const b=xlsxMake(),a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download="Jadwal_Shift_cadangan_"+new Date().toISOString().slice(0,10)+".xlsx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
-  $("xlsMsg").textContent="File Excel diunduh. Simpan di tempat aman, misalnya kirim ke WA sendiri."}catch(e){$("xlsMsg").textContent="Gagal membuat file Excel: "+e.message}};
+  $("xlsMsg").textContent="File Excel diunduh. Simpan di tempat aman, misalnya kirim ke WA sendiri.";remDone()}catch(e){$("xlsMsg").textContent="Gagal membuat file Excel: "+e.message}};
 $("xlsPick").onclick=()=>{$("xlsIn").value="";$("xlsIn").click()};
 $("xlsIn").onchange=async e=>{const f=e.target.files[0];xPend=null;$("xlsApply").hidden=true;if(!f)return;
   try{const r=xToData(await xlsxRead(await f.arrayBuffer()));xPend=r.o;let m=0,c=0,l=0;
@@ -1008,7 +1022,34 @@ $("xlsIn").onchange=async e=>{const f=e.target.files[0];xPend=null;$("xlsApply")
   catch(er){$("xlsMsg").textContent="File tidak bisa dibaca: "+er.message}};
 $("xlsApply").onclick=()=>{if(!xPend)return;bakApply(xPend);xPend=null;$("xlsApply").hidden=true;$("xlsMsg").textContent="Data berhasil dipulihkan dari file Excel."};
 $("bak").addEventListener("toggle",bakInfo);
-renderSet();all();
+/* ---------- pengingat cadangan ----------
+   Disimpan di kunci "jsbak" (bukan awalan shift_) supaya tidak ikut cadangan dan tidak tertimpa saat memulihkan.
+   at = hari cadangan terakhir, fp = sidik data saat itu, seen = hari pertama ada data, snz = tunda sampai hari ini, iv = jarak hari (0 = mati). */
+const REM=Object.assign({at:null,fp:null,seen:null,snz:null,iv:14},load("jsbak",{}));
+const dayNo=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const remDate=n=>{const d=new Date(n*864e5);return d.getUTCDate()+" "+BULAN[d.getUTCMonth()]+" "+d.getUTCFullYear()};
+const REM_SKIP=["shift_plant","shift_grp","shift_jw","shift_cmp"];
+function remFp(){let s="";for(const k of bakKeys().filter(k=>!REM_SKIP.includes(k)).sort())s+=k+"="+localStorage.getItem(k)+";";
+  let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return s.length+":"+h}
+function remHasData(){for(const p of Object.keys(PLANTS)){const sf=PLANTS[p].sfx;
+  if(load("shift_members"+sf,[]).length||Object.keys(load("shift_ov"+sf,{})).length||Object.keys(load("shift_mov"+sf,{})).length||Object.keys(load("shift_lb"+sf,{})).length)return true}
+  return Object.keys(notes).length>0}
+function remCheck(){const t=dayNo(),box=$("bakRem");let show=false,msg="";
+  if(remHasData()){
+    if(REM.seen===null){REM.seen=t;store("jsbak",REM)}
+    const fp=remFp();
+    if(REM.iv>0&&!(REM.at!==null&&fp===REM.fp)&&!(REM.snz!==null&&t<REM.snz)){
+      if(REM.at===null){show=t-REM.seen>=3;msg="Catatan cuti dan lembur di HP ini belum pernah dicadangkan. Kalau HP hilang, ganti HP, atau data browser terhapus, semuanya ikut hilang."}
+      else{const n=t-REM.at;show=n>=REM.iv;msg=`Cadangan terakhir ${n} hari lalu (${remDate(REM.at)}), dan sesudahnya ada catatan baru. Simpan cadangan baru, lalu kirim ke WA sendiri.`}}}
+  box.hidden=!show;if(show)$("bakRemTxt").textContent=msg}
+function remDone(){REM.at=dayNo();REM.fp=remFp();REM.snz=null;store("jsbak",REM);remCheck();bakInfo()}
+const remGo=id=>{const d=$("bak");d.open=true;$(id).click();d.scrollIntoView({behavior:"smooth",block:"start"})};
+$("remXls").onclick=()=>remGo("xlsOut");
+$("remCopy").onclick=()=>remGo("bakCopy");
+$("remLater").onclick=()=>{REM.snz=dayNo()+3;store("jsbak",REM);remCheck()};
+$("remIv").onchange=e=>{REM.iv=+e.target.value||0;REM.snz=null;store("jsbak",REM);remCheck()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)remCheck()});
+renderSet();all();remCheck();
 }
 </script>
 <script>

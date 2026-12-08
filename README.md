@@ -23,7 +23,8 @@ Bisa dipasang di HP seperti aplikasi dan tetap jalan tanpa internet.
 
 - Halaman diberi `noindex` dan `robots.txt` supaya tidak muncul di pencarian Google,
   tapi siapa pun yang punya link tetap bisa membukanya.
-- Daftar anggota, catatan cuti, dan tukar shift tersimpan di HP masing-masing,
-  tidak ikut ke GitHub.
+- Daftar anggota, catatan cuti, lembur, dan tukar shift tersimpan di HP masing-masing,
+  tidak ikut ke GitHub. Aplikasi mengingatkan pengguna untuk mengunduh cadangan
+  (Excel atau teks) kalau ada data baru yang belum dicadangkan.
 - Tanggal merah diperbarui dengan mengganti `index.html`. HP mengambil versi baru
   saat online; saat offline memakai salinan terakhir.
