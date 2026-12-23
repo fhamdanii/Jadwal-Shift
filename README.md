@@ -28,3 +28,14 @@ Bisa dipasang di HP seperti aplikasi dan tetap jalan tanpa internet.
   (Excel atau teks) kalau ada data baru yang belum dicadangkan.
 - Tanggal merah diperbarui dengan mengganti `index.html`. HP mengambil versi baru
   saat online; saat offline memakai salinan terakhir.
+- Tersedia tombol **Tema** (Otomatis/Terang/Gelap), ekspor jadwal ke kalender HP (`.ics`),
+  ekspor/bagikan gambar bulanan (`.png`), serta tampilan cetak rapi (`Cetak / PDF`).
+
+## Pengujian otomatis
+
+Jalankan unit test menggunakan Node.js (v20+, tanpa dependensi tambahan):
+
+```bash
+node --test
+```
+
