@@ -1,7 +1,7 @@
 // Jadwal Shift: simpan halaman supaya tetap bisa dibuka tanpa internet.
 // Halaman diambil dari internet dulu (supaya tanggal merah terbaru masuk),
 // kalau offline pakai salinan terakhir.
-const CACHE = "jadwal-shift-v15";
+const CACHE = "jadwal-shift-v16";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
@@ -24,7 +24,10 @@ self.addEventListener("fetch", e => {
   // Font Google: pakai salinan kalau sudah ada
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
     e.respondWith(
-      caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { c.put(req, res.clone()); return res; })))
+      caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res.ok || res.type === "opaque") c.put(req, res.clone());
+        return res;
+      })))
     );
     return;
   }
