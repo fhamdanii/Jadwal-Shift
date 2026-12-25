@@ -257,12 +257,14 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;acce
  .tc{padding:13px 14px;min-height:106px}.tc span{font-size:15.5px}.cmpsel{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.word{font-size:12.5px}.g{font-size:13.5px}}
 @media(prefers-reduced-motion:no-preference){.cal{animation:f .2s ease}@keyframes f{from{opacity:.5}}.g,.btn,.mbtn,.tbtn{transition:background .15s}}
+.ybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+#a3Sheet{display:none}
 @media print{
  @page{size:auto;margin:10mm}
  :root,:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#14161c;--mut:#4a5363;--zone:#eef1f5;--line:#cfd6e0;--acc:#1f4fff;--red:#c81e14;--cb:#a61c63;--ok:#11803d;--L:#e4e8ee}
  body{background:#fff;color:#14161c;font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .strip{padding:0 0 8px}.wrap{padding:0;max-width:none}
- .strip-act,.plants,#bakRem,#todayc,.nav .btn,.tools,#detail,#rekap,#lpBox,#cmpBox,#expBox,details,.wrap>.note{display:none!important}
+ .strip-act,.plants,#bakRem,#todayc,.nav .btn,.tools,.ybar,#detail,#rekap,#lpBox,#cmpBox,#expBox,details,.wrap>.note{display:none!important}
  .nav{grid-template-columns:1fr;margin-bottom:8px}.mon{font-size:20pt}
  .cal{gap:4px}.day{min-height:66px;border-radius:10px;border:1px solid #d7dde6;break-inside:avoid}
  .day.sel{outline:none;box-shadow:none}.hl{display:-webkit-box!important;font-size:8.5pt}
@@ -270,6 +272,41 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;acce
  .panel,.ym{box-shadow:none;border:1px solid #cfd6e0;border-radius:12px;padding:12px;margin-top:10px;break-inside:avoid}
  .cols{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
  .sem{border-spacing:0 2px;font-size:10.5pt}.sem tr{break-inside:avoid}
+ body.print-a3 header.strip,body.print-a3 main.wrap{display:none!important}
+ body.print-a3 #a3Sheet{display:flex!important;flex-direction:column;width:100%;height:281mm;max-height:281mm;overflow:hidden;color:#14161c;background:#fff;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+ .a3h{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:1.5pt solid #14161c;padding-bottom:2mm;margin-bottom:2.2mm}
+ .a3h h1{margin:0;font-size:16.5pt;line-height:1.08;font-weight:800;letter-spacing:-.3px}
+ .a3h p{margin:1mm 0 0;font-size:8pt;color:#4a5363;font-weight:600}
+ .a3leg{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1.2mm 3.5mm;font-size:7.5pt;font-weight:600;color:#2b3240;max-width:58%}
+ .a3leg span{display:inline-flex;align-items:center;gap:1.2mm;white-space:nowrap}
+ .a3leg i{display:inline-block;width:3.2mm;height:3.2mm;border-radius:50%;flex:none}
+ .a3leg i.cla-b{background:#fff;border:1.2pt solid #11803d;border-radius:1mm}
+ .a3leg i.red-b{background:#fde8e7;border:1pt solid #c81e14}
+ .a3leg i.cb-b{background:#fbe8f2;border:1pt solid #a61c63}
+ .a3grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm 3.5mm;flex:1 1 auto;align-content:start}
+ .a3p{border:.6pt solid #cfd6e0;border-radius:2.5mm;padding:1.4mm 1.8mm;break-inside:avoid;background:#fff}
+ .a3pt{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;margin-bottom:1mm}
+ .a3pt b{font-size:7.8pt;font-weight:800;color:#14161c}
+ .a3pt span{font-size:6.8pt;font-weight:700;color:#11803d}
+ .a3t{width:100%;border-collapse:separate;border-spacing:.45mm;table-layout:fixed}
+ .a3t th,.a3t td{padding:0;text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums;border:0}
+ .a3t th.a3g,.a3t td.a3g{width:4.8mm;font-size:6.8pt;font-weight:800;color:#14161c}
+ .a3t th.a3d{font-size:6.3pt;font-weight:800;line-height:1.1;padding:.4mm 0;border-radius:.8mm;color:#14161c}
+ .a3t th.a3d small{display:block;font-size:4.6pt;font-weight:600;color:#525c6e}
+ .a3t th.a3d.sun{background:#f7efef;color:#a12b24}.a3t th.a3d.sun small{color:#a12b24}
+ .a3t th.a3d.red{background:#fde8e7;color:#c81e14}.a3t th.a3d.red small{color:#c81e14}
+ .a3t th.a3d.cbd{background:#fbe8f2;color:#a61c63}.a3t th.a3d.cbd small{color:#a61c63}
+ .a3t td.a3c{height:4.4mm;border-radius:.8mm;font-size:6.8pt;font-weight:800;color:#16181f;position:relative}
+ .a3t td.a3c.k-L{color:#525c6e!important}
+ .a3t td.a3c.cla{box-shadow:inset 0 0 0 1.2pt #11803d}
+ .a3t td.a3c.ov::after{content:"";position:absolute;top:.4mm;left:.4mm;width:1.1mm;height:1.1mm;border-radius:50%;background:#1f4fff}
+ .a3f{border-top:1pt solid #cfd6e0;padding-top:1.8mm;margin-top:2mm}
+ .a3ft{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;margin-bottom:1.2mm}
+ .a3ft b{font-size:7.6pt;font-weight:800;color:#14161c}
+ .a3ft span{font-size:7.6pt;font-weight:800;color:#11803d}
+ .a3hols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7mm 3mm;font-size:6.5pt;line-height:1.28;color:#2b3240}
+ .a3hols b{color:#c81e14;font-weight:800}.a3hols b.c{color:#a61c63}
+ .a3fn{margin:1.2mm 0 0;font-size:6.2pt;color:#525c6e;display:flex;justify-content:space-between;gap:4mm}
 }
 </style>
 </head>
@@ -379,6 +416,17 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;acce
       <p class="note" id="pngMsg" aria-live="polite" style="margin-top:0"></p>
     </div>
     <div class="exp-sec">
+      <h3>Cetak A3 jadwal setahun (420 × 297 mm)</h3>
+      <p class="note" style="margin-top:0">Tata letak khusus 1 halaman <b>A3 Landscape</b> berisi seluruh 12 periode (16 Des – 15 Des) semua grup A–D, tanggal merah, dan total CLA — siap tempel di ruang kontrol atau cetak di fotokopian.</p>
+      <label for="a3Year">Tahun jadwal (16 Des tahun sebelumnya – 15 Des tahun ini)</label>
+      <select id="a3Year"></select>
+      <div class="row">
+        <button class="btn pri" id="a3Print" type="button">Cetak A3 / PDF</button>
+        <button class="btn" id="a3Png" type="button">Unduh Poster A3 (PNG)</button>
+      </div>
+      <p class="note" id="a3Msg" aria-live="polite" style="margin-top:0">Tips cetak: pilih kertas <b>A3</b>, orientasi <b>Landscape</b>, dan aktifkan <b>Background graphics</b> agar warna shift ikut tercetak.</p>
+    </div>
+    <div class="exp-sec">
       <h3>Kalender HP (.ics)</h3>
       <p class="note" style="margin-top:0">Masukkan jadwal shift, jam kerja, cuti/tukar, dan tanggal merah ke Google Calendar, Apple Calendar, atau Samsung Calendar.</p>
       <div id="icsGrpWrap" hidden>
@@ -451,6 +499,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;acce
     <h2>8. Ekspor, bagikan &amp; fitur lain</h2>
     <ul>
       <li><b>Setahun:</b> jadwal semua grup periode 16 Desember – 15 Desember. 1 = Pagi, 2 = Sore, 3 = Malam.</li>
+      <li><b>Cetak A3 setahun:</b> cetak langsung 1 halaman penuh ukuran A3 Landscape (420 × 297 mm) atau unduh Poster A3 PNG resolusi tinggi berisi seluruh 12 periode, daftar tanggal merah, dan rekap CLA.</li>
       <li><b>Gambar PNG &amp; Cetak:</b> unduh atau bagikan langsung jadwal bulan ini sebagai gambar PNG ke WhatsApp, atau cetak rapi ke kertas / PDF.</li>
       <li><b>Kalender HP (.ics):</b> unduh file kalender bulanan atau setahun penuh untuk diimpor ke Google Calendar, Apple Calendar, atau Samsung Calendar.</li>
       <li><b>Tanggal merah di hari libur:</b> tanggal merah yang jatuh saat grupmu libur.</li>
@@ -507,6 +556,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;acce
   </details>
   <p class="note">Tanggal merah dari SKB 3 Menteri tentang Hari Libur Nasional dan Cuti Bersama, saat ini tersedia untuk 2026 dan 2027. Tahun berikutnya ditambahkan lewat pembaruan aplikasi setelah SKB-nya terbit, tidak otomatis. Cuti bersama untuk pekerja swasta mengikuti kebijakan perusahaan.</p>
 </main>
+<div id="a3Sheet" aria-hidden="true"></div>
 <script>
 {
 const HOL={
@@ -841,7 +891,8 @@ let yr=false;
 function renderYear(){
   $("mon").textContent=vy;
   const code=s=>KY[s],tk=kOf(now),B3=m=>BULAN[m].slice(0,3);
-  let h=`<p class="ynote"><b>Periode 16 Desember ${vy-1} – 15 Desember ${vy}</b>. ${ORD.filter(s=>s!=="L").map(s=>code(s)+" = "+NAMA[s]).join(", ")}, kosong = Libur.${PLANTS[plant].cla?" Kotak bergaris hijau = hari ke-7 minggu yang dapat CLA.":""} Ketuk kotak untuk membuka tanggalnya.</p>`;
+  let h=`<p class="ynote"><b>Periode 16 Desember ${vy-1} – 15 Desember ${vy}</b>. ${ORD.filter(s=>s!=="L").map(s=>code(s)+" = "+NAMA[s]).join(", ")}, kosong = Libur.${PLANTS[plant].cla?" Kotak bergaris hijau = hari ke-7 minggu yang dapat CLA.":""} Ketuk kotak untuk membuka tanggalnya.</p>
+  <div class="ybar"><button class="btn pri" type="button" data-a3="print">Cetak A3 ${vy} (1 halaman)</button><button class="btn" type="button" data-a3="png">Unduh Poster A3 (PNG)</button></div>`;
   for(let i=0;i<12;i++){
     const st=new Date(vy,i-1,16),en=new Date(vy,i,15),last=new Date(st.getFullYear(),st.getMonth()+1,0);let hol="";
     const clT=PLANTS[plant].cla?`<span class="ycl">CLA: ${GR.map(g=>g+" <b>"+weeks(st,en,k=>workCLA(k,g),hasLbG(g)).filter(x=>x.ok).length+"</b>").join(" · ")}</span>`:"";
@@ -944,7 +995,9 @@ $("helpBtn").onclick=()=>{const d=$("help");d.open=true;d.scrollIntoView({behavi
 $("jwBtn").onclick=()=>{jw=!jw;store("shift_jw",jw);all()};
 $("today").onclick=()=>{now=new Date();yr=false;vy=now.getFullYear();vm=now.getMonth();sel=key(vy,vm,now.getDate());all()};
 $("groups").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;grp=b.dataset.g;if(GR.includes(grp))editG=grp;store("shift_grp",grp);all()};
-$("cal").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;yr=false;sel=b.dataset.k;const a=parse(sel);
+$("cal").onclick=e=>{
+  const a3b=e.target.closest("[data-a3]");if(a3b){if(a3b.dataset.a3==="print")printA3(vy);else downloadA3Png(vy);return}
+  const b=e.target.closest("[data-k]");if(!b)return;yr=false;sel=b.dataset.k;const a=parse(sel);
   if(a.m!==vm||a.y!==vy){vy=a.y;vm=a.m}all();$("detail").scrollIntoView({behavior:"smooth",block:"nearest"})};
 $("detail").addEventListener("click",e=>{
   const eg=e.target.closest("[data-eg]");if(eg){editG=eg.dataset.eg;all();return}
@@ -1370,13 +1423,229 @@ function drawMonthPng(){
   ctx.fillText("Dibuat dengan Jadwal Shift",W-PAD,H-PAD-4);
   return can;
 }
+function a3DefYear(){const a=parse(sel);return yr?vy:a.y+(a.m===11&&a.d>=16?1:0)}
+let a3Yr=null;
+function yearPeriods(year){
+  const y=+year||a3DefYear(),periods=[],allHols=[],seenHol=new Set(),claTotal={A:0,B:0,C:0,D:0};
+  for(let i=0;i<12;i++){
+    const st=new Date(y,i-1,16),en=new Date(y,i,15),days=[],hols=[];
+    for(let d=new Date(st);d<=en;d=addD(d,1)){
+      const dt=new Date(d),k=kOf(dt);days.push({dt,k});
+      if(HOL[k]){hols.push({k,dt,name:HOL[k][0],type:HOL[k][1]});if(!seenHol.has(k)){seenHol.add(k);allHols.push({k,dt,name:HOL[k][0],type:HOL[k][1]})}}
+    }
+    const cla={};
+    GR.forEach(g=>{
+      const n=PLANTS[plant].cla?weeks(st,en,k=>workCLA(k,g),hasLbG(g)).filter(x=>x.ok).length:0;
+      cla[g]=n;claTotal[g]+=n;
+    });
+    periods.push({idx:i,st,en,days,cla,hols});
+  }
+  return {year:y,periods,allHols,claTotal};
+}
+function buildA3Html(year){
+  const data=yearPeriods(year),y=data.year,P=PLANTS[plant],B3=m=>BULAN[m].slice(0,3);
+  const leg=ORD.concat(["C"]).map(s=>`<span><i class="k-${s}"></i><b>${KY[s]?KY[s]+" = ":""}${NAMA[s]}</b>${cfg.h[s]?" "+esc(cfg.h[s]):""}</span>`).join("")
+    +(P.cla?`<span><i class="cla-b"></i><b>CLA</b></span>`:"")
+    +`<span><i class="red-b"></i>Tgl merah</span><span><i class="cb-b"></i>Cuti bersama</span>`;
+  const cards=data.periods.map(p=>{
+    const clT=P.cla?`<span>CLA: ${GR.map(g=>`${g} ${p.cla[g]}`).join(" · ")}</span>`:"";
+    let th=`<th scope="col" class="a3g">G</th>`;
+    for(let j=0;j<31;j++){
+      const item=p.days[j];
+      if(!item){th+=`<th scope="col" class="a3d"></th>`;continue}
+      const ho=HOL[item.k],red=!!(ho&&ho[1]==="L"),cbd=!red&&ho&&ho[1]==="C",sun=!red&&!cbd&&item.dt.getDay()===0;
+      th+=`<th scope="col" class="a3d${red?" red":cbd?" cbd":sun?" sun":""}"><small>${H2[item.dt.getDay()]}</small>${item.dt.getDate()}</th>`;
+    }
+    const rows=GR.map(g=>{
+      let tds=`<td class="a3g">${g}</td>`;
+      for(let j=0;j<31;j++){
+        const item=p.days[j];
+        if(!item){tds+=`<td></td>`;continue}
+        const s=shift(item.k,g),c=claSun(item.k,g),isOv=!!ov[g+"|"+item.k];
+        tds+=`<td class="a3c k-${s}${c?" cla":""}${isOv?" ov":""}">${KY[s]}</td>`;
+      }
+      return `<tr>${tds}</tr>`;
+    }).join("");
+    return `<section class="a3p"><div class="a3pt"><b>${p.st.getDate()} ${B3(p.st.getMonth())} ${p.st.getFullYear()} – ${p.en.getDate()} ${B3(p.en.getMonth())} ${p.en.getFullYear()}</b>${clT}</div><table class="a3t"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table></section>`;
+  }).join("");
+  const holHtml=data.allHols.length
+    ?`<div class="a3hols">${data.allHols.map(x=>`<div><b${x.type==="C"?' class="c"':""}>${x.dt.getDate()} ${B3(x.dt.getMonth())}${x.dt.getFullYear()!==y?" "+x.dt.getFullYear():""}</b> ${esc(x.name)}</div>`).join("")}</div>`
+    :`<div class="a3hols"><div>Tanggal merah ${y} belum tersedia.</div></div>`;
+  const claSum=P.cla?`<span>Total CLA ${y}: ${GR.map(g=>`Grup ${g} ${data.claTotal[g]}`).join(" · ")}</span>`:"";
+  return `<div class="a3h"><div><h1>JADWAL SHIFT ${y} · ${esc(P.nama.toUpperCase())}</h1><p>Periode 16 Desember ${y-1} – 15 Desember ${y}${P.ket?" · "+esc(P.ket):""}</p></div><div class="a3leg">${leg}</div></div>`
+    +`<div class="a3grid">${cards}</div>`
+    +`<div class="a3f"><div class="a3ft"><b>Hari Libur Nasional &amp; Cuti Bersama (16 Des ${y-1} – 15 Des ${y})</b>${claSum}</div>${holHtml}<div class="a3fn"><span>Sumber tanggal merah: SKB 3 Menteri. Cuti bersama pekerja swasta mengikuti kebijakan perusahaan.</span><span>Jadwal Shift · Format A3 Landscape (420 × 297 mm)</span></div></div>`;
+}
+function exitA3Print(){
+  document.body.classList.remove("print-a3");
+  const st=document.getElementById("a3PageRule");if(st)st.remove();
+}
+function printA3(year){
+  const y=+year||+($("a3Year")&&$("a3Year").value)||a3DefYear();
+  const sheet=$("a3Sheet");if(!sheet)return;
+  sheet.innerHTML=buildA3Html(y);
+  exitA3Print();
+  const st=document.createElement("style");st.id="a3PageRule";
+  st.textContent="@media print{@page{size:A3 landscape;margin:7mm}}";
+  document.head.appendChild(st);
+  document.body.classList.add("print-a3");
+  window.addEventListener("afterprint",exitA3Print,{once:true});
+  if($("a3Msg"))$("a3Msg").textContent=`Dialog cetak A3 Landscape untuk tahun ${y} (${PLANTS[plant].nama}) dibuka. Pastikan ukuran kertas A3 Landscape & Background graphics aktif.`;
+  window.print();
+}
+function drawA3Png(year){
+  const data=yearPeriods(year),y=data.year,P=PLANTS[plant],B3=m=>BULAN[m].slice(0,3);
+  const W=3508,H=2480,PAD=72,PAL={M:"#cfc0f3",P:"#fbe78f",S:"#fbb9a0",L:"#e4e8ee",C:"#b9bfcb"};
+  const FONT='"Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif';
+  const can=document.createElement("canvas");can.width=W;can.height=H;
+  const ctx=can.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+
+  // Header
+  ctx.fillStyle="#14161c";ctx.font="800 54px "+FONT;ctx.textAlign="left";ctx.textBaseline="top";
+  ctx.fillText(`JADWAL SHIFT ${y} · ${P.nama.toUpperCase()}`,PAD,PAD);
+  ctx.fillStyle="#4a5363";ctx.font="600 25px "+FONT;
+  ctx.fillText(`Periode 16 Desember ${y-1} – 15 Desember ${y}${P.ket?" · "+P.ket:""}`,PAD,PAD+66);
+
+  // Header legend (right side, 2 compact rows)
+  const legItems=ORD.concat(["C"]).map(s=>({t:(KY[s]?KY[s]+" = ":"")+NAMA[s]+(cfg.h[s]?" "+cfg.h[s]:""),c:PAL[s],kind:"dot"}));
+  if(P.cla)legItems.push({t:"CLA",c:"#11803d",kind:"cla"});
+  legItems.push({t:"Tgl merah",c:"#c81e14",bg:"#fde8e7",kind:"box"});
+  legItems.push({t:"Cuti bersama",c:"#a61c63",bg:"#fbe8f2",kind:"box"});
+  ctx.font="700 22px "+FONT;
+  const splitAt=Math.ceil(legItems.length/2);
+  [legItems.slice(0,splitAt),legItems.slice(splitAt)].forEach((row,ri)=>{
+    const widths=row.map(it=>34+ctx.measureText(it.t).width);
+    const totalW=widths.reduce((a,b)=>a+b,0)+(row.length-1)*28;
+    let x=W-PAD-totalW,ly=PAD+16+ri*38;
+    ctx.textAlign="left";ctx.textBaseline="middle";
+    row.forEach((it,idx)=>{
+      if(it.kind==="dot"){ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(x+11,ly,11,0,Math.PI*2);ctx.fill()}
+      else if(it.kind==="cla"){rrect(ctx,x,ly-11,22,22,5);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle=it.c;ctx.lineWidth=4;ctx.stroke()}
+      else{rrect(ctx,x,ly-11,22,22,5);ctx.fillStyle=it.bg;ctx.fill();ctx.strokeStyle=it.c;ctx.lineWidth=3;ctx.stroke()}
+      ctx.fillStyle="#14161c";ctx.fillText(it.t,x+30,ly);
+      x+=widths[idx]+28;
+    });
+  });
+
+  ctx.strokeStyle="#14161c";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(PAD,PAD+118);ctx.lineTo(W-PAD,PAD+118);ctx.stroke();
+
+  // 12 Period Cards (2 cols x 6 rows)
+  const gridY=PAD+138,colGap=32,rowGap=18,cardW=(W-PAD*2-colGap)/2,cardH=296;
+  data.periods.forEach((p,idx)=>{
+    const col=idx%2,row=Math.floor(idx/2);
+    const cx=PAD+col*(cardW+colGap),cy=gridY+row*(cardH+rowGap);
+    rrect(ctx,cx,cy,cardW,cardH,18);ctx.fillStyle="#ffffff";ctx.fill();
+    ctx.strokeStyle="#cfd6e0";ctx.lineWidth=2;ctx.stroke();
+
+    // Period title & CLA
+    ctx.textBaseline="middle";ctx.textAlign="left";ctx.fillStyle="#14161c";ctx.font="800 24px "+FONT;
+    ctx.fillText(`${p.st.getDate()} ${B3(p.st.getMonth())} ${p.st.getFullYear()} – ${p.en.getDate()} ${B3(p.en.getMonth())} ${p.en.getFullYear()}`,cx+16,cy+24);
+    if(P.cla){
+      ctx.textAlign="right";ctx.fillStyle="#11803d";ctx.font="700 21px "+FONT;
+      ctx.fillText(`CLA: ${GR.map(g=>`${g} ${p.cla[g]}`).join(" · ")}`,cx+cardW-16,cy+24);
+    }
+
+    const innerX=cx+14,innerY=cy+44,gColW=42,cellGap=3.5,cellW=(cardW-28-gColW-cellGap*31)/31;
+    const hdrH=46,rowH=43,rGap=4;
+
+    // Header row
+    ctx.textAlign="center";ctx.fillStyle="#525c6e";ctx.font="800 18px "+FONT;
+    ctx.fillText("G",innerX+gColW/2,innerY+hdrH/2);
+    for(let j=0;j<31;j++){
+      const item=p.days[j];if(!item)continue;
+      const dx=innerX+gColW+cellGap+j*(cellW+cellGap);
+      const ho=HOL[item.k],red=!!(ho&&ho[1]==="L"),cbd=!red&&ho&&ho[1]==="C",sun=!red&&!cbd&&item.dt.getDay()===0;
+      if(red||cbd||sun){
+        rrect(ctx,dx,innerY,cellW,hdrH,7);
+        ctx.fillStyle=red?"#fde8e7":cbd?"#fbe8f2":"#f7efef";ctx.fill();
+      }
+      ctx.fillStyle=red?"#c81e14":cbd?"#a61c63":sun?"#a12b24":"#525c6e";
+      ctx.font="700 14px "+FONT;ctx.fillText(H2[item.dt.getDay()],dx+cellW/2,innerY+13);
+      ctx.fillStyle=red?"#c81e14":cbd?"#a61c63":sun?"#a12b24":"#14161c";
+      ctx.font="800 21px "+FONT;ctx.fillText(String(item.dt.getDate()),dx+cellW/2,innerY+33);
+    }
+
+    // Group rows A-D
+    GR.forEach((g,gi)=>{
+      const ry=innerY+hdrH+6+gi*(rowH+rGap);
+      ctx.fillStyle="#14161c";ctx.font="800 22px "+FONT;ctx.textAlign="center";
+      ctx.fillText(g,innerX+gColW/2,ry+rowH/2);
+      for(let j=0;j<31;j++){
+        const item=p.days[j];if(!item)continue;
+        const dx=innerX+gColW+cellGap+j*(cellW+cellGap);
+        const s=shift(item.k,g),c=claSun(item.k,g),isOv=!!ov[g+"|"+item.k];
+        rrect(ctx,dx,ry,cellW,rowH,7);ctx.fillStyle=PAL[s]||"#e4e8ee";ctx.fill();
+        if(c){ctx.strokeStyle="#11803d";ctx.lineWidth=3.5;ctx.stroke()}
+        if(isOv){ctx.fillStyle="#1f4fff";ctx.beginPath();ctx.arc(dx+8,ry+8,4,0,Math.PI*2);ctx.fill()}
+        if(KY[s]){
+          ctx.fillStyle="#16181f";ctx.font="800 22px "+FONT;ctx.fillText(KY[s],dx+cellW/2,ry+rowH/2+1);
+        }
+      }
+    });
+  });
+
+  // Footer
+  const fy=gridY+6*cardH+5*rowGap+22;
+  ctx.strokeStyle="#cfd6e0";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(PAD,fy);ctx.lineTo(W-PAD,fy);ctx.stroke();
+  ctx.textBaseline="top";ctx.textAlign="left";ctx.fillStyle="#14161c";ctx.font="800 24px "+FONT;
+  ctx.fillText(`Hari Libur Nasional & Cuti Bersama (16 Des ${y-1} – 15 Des ${y})`,PAD,fy+14);
+  if(P.cla){
+    ctx.textAlign="right";ctx.fillStyle="#11803d";ctx.font="800 24px "+FONT;
+    ctx.fillText(`Total CLA ${y}: ${GR.map(g=>`Grup ${g} ${data.claTotal[g]}`).join(" · ")}`,W-PAD,fy+14);
+  }
+  const holY=fy+50,cols=4,hColW=(W-PAD*2)/cols;
+  if(data.allHols.length){
+    const perCol=Math.ceil(data.allHols.length/cols);
+    data.allHols.forEach((x,i)=>{
+      const c=Math.floor(i/perCol),r=i%perCol;
+      const hx=PAD+c*hColW,hy=holY+r*30;
+      const dStr=`${x.dt.getDate()} ${B3(x.dt.getMonth())}${x.dt.getFullYear()!==y?" "+x.dt.getFullYear():""} `;
+      ctx.textAlign="left";ctx.font="800 20px "+FONT;ctx.fillStyle=x.type==="C"?"#a61c63":"#c81e14";
+      ctx.fillText(dStr,hx,hy);
+      const dw=ctx.measureText(dStr).width;
+      ctx.font="600 20px "+FONT;ctx.fillStyle="#2b3240";
+      let nm=x.name;
+      while(nm.length>10&&ctx.measureText(nm+"…").width>hColW-dw-20)nm=nm.slice(0,-1);
+      if(nm!==x.name)nm+="…";
+      ctx.fillText(nm,hx+dw,hy);
+    });
+  }else{
+    ctx.textAlign="left";ctx.font="600 22px "+FONT;ctx.fillStyle="#525c6e";
+    ctx.fillText(`Tanggal merah ${y} belum tersedia.`,PAD,holY);
+  }
+  ctx.fillStyle="#525c6e";ctx.font="600 18px "+FONT;ctx.textBaseline="bottom";
+  ctx.textAlign="left";ctx.fillText("Sumber tanggal merah: SKB 3 Menteri. Cuti bersama pekerja swasta mengikuti kebijakan perusahaan.",PAD,H-28);
+  ctx.textAlign="right";ctx.fillText("Jadwal Shift · Poster A3 Landscape (3508 × 2480 px)",W-PAD,H-28);
+  return can;
+}
+async function downloadA3Png(year){
+  try{
+    const y=+year||+($("a3Year")&&$("a3Year").value)||a3DefYear();
+    const b=await pngBlob(drawA3Png(y)),a=document.createElement("a"),u=URL.createObjectURL(b);
+    a.href=u;a.download=`Jadwal_Shift_A3_${PLANTS[plant].nama}_${y}.png`;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+    if($("a3Msg"))$("a3Msg").textContent=`Poster A3 PNG tahun ${y} (${PLANTS[plant].nama}) diunduh (3508 × 2480 px, siap cetak A3 Landscape).`;
+  }catch(e){if($("a3Msg"))$("a3Msg").textContent="Gagal membuat Poster A3: "+e.message}
+}
 function renderExp(){
   const gLbl=grp==="Semua"?"Semua grup (A–D)":"Grup "+grp;
-  $("expMeta").textContent=`Tampilan aktif: ${PLANTS[plant].nama} · ${gLbl} · ${BULAN[vm]} ${vy}`;
+  $("expMeta").textContent=yr?`Tampilan aktif: ${PLANTS[plant].nama} · Setahun ${vy}`:`Tampilan aktif: ${PLANTS[plant].nama} · ${gLbl} · ${BULAN[vm]} ${vy}`;
   $("icsGrpWrap").hidden=grp!=="Semua";
   if($("icsGrp"))$("icsGrp").value=curG();
   document.querySelectorAll("[data-ics-scope]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.icsScope===icsScope));
+  const ay=$("a3Year");
+  if(ay){
+    const defY=a3DefYear();
+    if(a3Yr===null||yr)a3Yr=defY;
+    const ys=[...new Set([...YEARS,defY-1,defY,defY+1,a3Yr])].sort((a,b)=>a-b);
+    ay.innerHTML=ys.map(y=>`<option value="${y}">${y} (16 Des ${y-1} – 15 Des ${y})</option>`).join("");
+    ay.value=String(a3Yr);
+  }
 }
+if($("a3Year"))$("a3Year").onchange=e=>{a3Yr=+e.target.value||a3DefYear()};
+if($("a3Print"))$("a3Print").onclick=()=>printA3(+$("a3Year").value);
+if($("a3Png"))$("a3Png").onclick=()=>downloadA3Png(+$("a3Year").value);
 document.querySelectorAll("[data-ics-scope]").forEach(b=>{b.onclick=()=>{icsScope=b.dataset.icsScope;renderExp()}});
 if($("icsGrp"))$("icsGrp").onchange=e=>{editG=e.target.value;all()};
 $("icsDown").onclick=()=>{
@@ -1414,7 +1683,7 @@ $("pngShare").onclick=async()=>{
     $("pngMsg").textContent="Browser ini tidak mendukung berbagi langsung. Gambar PNG diunduh otomatis—tinggal kirim ke WhatsApp.";
   }catch(e){if(e&&e.name==="AbortError")return;$("pngMsg").textContent="Gagal membagikan gambar: "+e.message}
 };
-$("printBtn").onclick=()=>window.print();
+$("printBtn").onclick=()=>{exitA3Print();window.print()};
 
 /* ---------- pengingat cadangan ----------
    Disimpan di kunci "jsbak" (bukan awalan shift_) supaya tidak ikut cadangan dan tidak tertimpa saat memulihkan.
@@ -1471,7 +1740,7 @@ if(typeof globalThis!=="undefined"){
     setNote:(k,v)=>{if(!v)delete notes[k];else notes[k]=v},
     base,shift,periodOf,weeks,workCLA,claSun,eqJam,lbDay,lbList,sumL,
     pasOf,hij,normXlPath,xSheets,xlsxMake,unzip,xlsxRead,xToData,bakMake,bakApply,
-    parseShiftRange,icsEsc,icsFold,icsMake,syncToday,applyTheme
+    parseShiftRange,icsEsc,icsFold,icsMake,yearPeriods,buildA3Html,drawA3Png,printA3,exitA3Print,syncToday,applyTheme
   };
 }
 }

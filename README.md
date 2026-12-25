@@ -29,7 +29,8 @@ Bisa dipasang di HP seperti aplikasi dan tetap jalan tanpa internet.
 - Tanggal merah diperbarui dengan mengganti `index.html`. HP mengambil versi baru
   saat online; saat offline memakai salinan terakhir.
 - Tersedia tombol **Tema** (Otomatis/Terang/Gelap), ekspor jadwal ke kalender HP (`.ics`),
-  ekspor/bagikan gambar bulanan (`.png`), serta tampilan cetak rapi (`Cetak / PDF`).
+  ekspor/bagikan gambar bulanan (`.png`), tampilan cetak rapi (`Cetak / PDF`), serta
+  **Cetak A3 jadwal setahun** (1 halaman A3 Landscape & Poster A3 PNG 3508×2480 px).
 
 ## Pengujian otomatis
 
