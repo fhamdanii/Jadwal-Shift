@@ -487,3 +487,37 @@ test("Midnight rollover syncToday updates now and sel cleanly", () => {
   assert.equal(api.getState().now, dayAfterKey);
   assert.equal(api.getState().sel, "2027-01-10");
 });
+
+test("A3 full-year schedule generates 12 periods, holidays, and CLA totals cleanly", () => {
+  const { api } = loadApp();
+
+  // Cilacap 2026: 12 periods (16 Dec 2025 – 15 Dec 2026), 365 total days, CLA enabled
+  api.setPlant("cilacap");
+  const d2026 = api.yearPeriods(2026);
+  assert.equal(d2026.year, 2026);
+  assert.equal(d2026.periods.length, 12);
+  const totalDays = d2026.periods.reduce((acc, p) => acc + p.days.length, 0);
+  assert.equal(totalDays, 365);
+  assert.equal(d2026.periods[0].days[0].k, "2025-12-16");
+  assert.equal(d2026.periods[11].days[d2026.periods[11].days.length - 1].k, "2026-12-15");
+  assert.ok(d2026.allHols.some(h => h.k === "2025-12-25"), "Should include Natal 2025 inside 2026 schedule year");
+  assert.ok(d2026.allHols.some(h => h.k === "2026-08-17"), "Should include Kemerdekaan 2026");
+  assert.ok(d2026.claTotal.A > 0 && d2026.claTotal.B > 0);
+
+  const htmlCilacap = api.buildA3Html(2026);
+  assert.ok(htmlCilacap.includes("JADWAL SHIFT 2026 · CILACAP"));
+  assert.ok(htmlCilacap.includes("Periode 16 Desember 2025 – 15 Desember 2026"));
+  assert.ok(htmlCilacap.includes("Total CLA 2026:"));
+  assert.equal((htmlCilacap.match(/<section class="a3p">/g) || []).length, 12);
+
+  // Lhoknga 2027: non-CLA plant hides CLA totals and includes plant-specific night shift note
+  api.setPlant("lhoknga");
+  const d2027 = api.yearPeriods(2027);
+  assert.equal(d2027.periods.length, 12);
+  assert.equal(d2027.claTotal.A, 0);
+  const htmlLhoknga = api.buildA3Html(2027);
+  assert.ok(htmlLhoknga.includes("JADWAL SHIFT 2027 · LHOKNGA"));
+  assert.ok(!htmlLhoknga.includes("Total CLA 2027:"));
+  assert.ok(htmlLhoknga.includes("23.00"));
+});
+
